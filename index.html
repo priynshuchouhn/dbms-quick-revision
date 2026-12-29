@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DBMS Quick Revision</title>
+<!-- seo:start (search engines, link previews and AI assistants; nothing here is shown on the page) -->
+<meta name="description" content="Interactive DBMS revision for SDE-1 to SDE-2: 11 topics on ER models, normal forms, transactions, locks, crash recovery, B+ trees and NoSQL, 76 interview questions, flashcards and quizzes.">
+<meta name="author" content="Priyanshu Chouhan">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://priynshuchouhn.github.io/dbms-quick-revision/">
+<meta name="theme-color" content="#1c4fd1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Revision guides by Priyanshu Chouhan">
+<meta property="og:title" content="DBMS Quick Revision">
+<meta property="og:description" content="Interactive DBMS revision for SDE-1 to SDE-2: 11 topics on ER models, normal forms, transactions, locks, crash recovery, B+ trees and NoSQL, 76 interview questions, flashcards and quizzes.">
+<meta property="og:url" content="https://priynshuchouhn.github.io/dbms-quick-revision/">
+<meta property="og:image" content="https://priynshuchouhn.github.io/dbms-quick-revision/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DBMS Quick Revision: 11 topics, 76 interview Q&amp;As, 11 code samples">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DBMS Quick Revision">
+<meta name="twitter:description" content="Interactive DBMS revision for SDE-1 to SDE-2: 11 topics on ER models, normal forms, transactions, locks, crash recovery, B+ trees and NoSQL, 76 interview questions, flashcards and quizzes.">
+<meta name="twitter:image" content="https://priynshuchouhn.github.io/dbms-quick-revision/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","LearningResource"],"@id":"https://priynshuchouhn.github.io/dbms-quick-revision/#page","url":"https://priynshuchouhn.github.io/dbms-quick-revision/","name":"DBMS Quick Revision","description":"Interactive DBMS revision for SDE-1 to SDE-2: 11 topics on ER models, normal forms, transactions, locks, crash recovery, B+ trees and NoSQL, 76 interview questions, flashcards and quizzes.","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Revision guide","educationalLevel":"Beginner to intermediate","audience":{"@type":"EducationalAudience","educationalRole":"student"},"about":["Database management systems","Normalization","Transactions","Indexing","Interview preparation"],"teaches":["DBMS Basics & ER Models","Keys, Dependencies & Normal Forms","Relational Algebra & SQL","Design a Schema: Library","How a Database Keeps ACID","Schedules & Serializability","Locks & Deadlocks in a Database","Crash Recovery","Pages, Files & B+ Tree Splits","Indexes & How a Query Runs","NoSQL, CAP & Choosing a Database"],"author":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"publisher":{"@type":"Person","name":"Priyanshu Chouhan","url":"https://priynshuchouhn.github.io/"},"dateModified":"2026-12-29","image":"https://priynshuchouhn.github.io/dbms-quick-revision/og.png","mainEntity":{"@id":"https://priynshuchouhn.github.io/dbms-quick-revision/#list"},"relatedLink":["https://priynshuchouhn.github.io/os-quick-revision/","https://priynshuchouhn.github.io/networks-quick-revision/","https://priynshuchouhn.github.io/hr-quick-revision/","https://priynshuchouhn.github.io/microservices-quick-revision/","https://priynshuchouhn.github.io/testing-quick-revision/","https://priynshuchouhn.github.io/java-quick-revision/","https://priynshuchouhn.github.io/spring-boot-quick-revision/","https://priynshuchouhn.github.io/hld-quick-revision/","https://priynshuchouhn.github.io/lld-quick-revision/","https://priynshuchouhn.github.io/sql-quick-revision/","https://priynshuchouhn.github.io/dsa-quick-revision/"],"isPartOf":{"@type":"WebSite","@id":"https://priynshuchouhn.github.io/#site","url":"https://priynshuchouhn.github.io/","name":"Priyanshu Chouhan"}},{"@type":"ItemList","@id":"https://priynshuchouhn.github.io/dbms-quick-revision/#list","name":"Topics","numberOfItems":11,"itemListElement":[{"@type":"ListItem","position":1,"name":"DBMS Basics & ER Models","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#dbms","description":"Why not files, three levels, and turning a drawing into tables."},{"@type":"ListItem","position":2,"name":"Keys, Dependencies & Normal Forms","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#dependencies","description":"Find candidate keys with closures, and tell 3NF from BCNF."},{"@type":"ListItem","position":3,"name":"Relational Algebra & SQL","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#algebra","description":"The few operations behind every query, and the famous “for all” question."},{"@type":"ListItem","position":4,"name":"Design a Schema: Library","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#designcase","description":"From a short story to tables, with rules the database enforces."},{"@type":"ListItem","position":5,"name":"How a Database Keeps ACID","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#acid","description":"The log, crash recovery, and what isolation levels allow."},{"@type":"ListItem","position":6,"name":"Schedules & Serializability","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#schedules","description":"Is this mix of two transactions safe? Draw the graph."},{"@type":"ListItem","position":7,"name":"Locks & Deadlocks in a Database","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#dblocks","description":"Shared and exclusive, two-phase locking, and what to do about deadlocks."},{"@type":"ListItem","position":8,"name":"Crash Recovery","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#recovery","description":"Redo, undo, and the three passes over the log."},{"@type":"ListItem","position":9,"name":"Pages, Files & B+ Tree Splits","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#storage","description":"How rows lie on disk, and how B+ trees and LSM trees write."},{"@type":"ListItem","position":10,"name":"Indexes & How a Query Runs","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#dbengine","description":"B+ trees, clustered indexes, join methods and the optimizer."},{"@type":"ListItem","position":11,"name":"NoSQL, CAP & Choosing a Database","url":"https://priynshuchouhn.github.io/dbms-quick-revision/#nosql","description":"Four families, what they give up, and how to decide."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://priynshuchouhn.github.io/"},{"@type":"ListItem","position":2,"name":"DBMS Quick Revision","item":"https://priynshuchouhn.github.io/dbms-quick-revision/"}]}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650;750&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #ffffff; --wash: #eef3fb; --line: #d3dcea; --ink: #14203a; --soft: #52607a;
+    --blue: #1c4fd1; --on-blue: #ffffff; --marker: #ffe14d;
+    --easy: #17704a; --medium: #8a5300; --hard: #b3263a;
+    --L: 45%; --on-c: #ffffff; --h: 222;
+    --shadow: 0 1px 2px rgba(20,32,58,.07), 0 6px 16px rgba(20,32,58,.07);
+    --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --paper: #10182a; --wash: #0b1220; --line: #2e3c59; --ink: #e8edf7; --soft: #a5b2cb;
+    --blue: #8fb2ff; --on-blue: #10182a; --marker: #f5d53c;
+    --easy: #6fd3a3; --medium: #f0bd6a; --hard: #ff95a2;
+    --L: 66%; --on-c: #10182a;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 20px rgba(0,0,0,.3);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
+         background: var(--wash); color: var(--ink); font: 400 14.5px/1.5 var(--sans); }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .hue { --c: hsl(var(--h) 62% var(--L)); }
+
+  /* ---------- top bar ---------- */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 20px;
+         background: var(--paper); border-bottom: 1px solid var(--line); z-index: 5; }
+  .brand { cursor: pointer; }
+  .brand h1 { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.01em; }
+  .brand h1 mark { background: var(--marker); color: #14203a; padding: 0 .2em; border-radius: 3px; }
+  .brand p { margin: 1px 0 0; color: var(--soft); font-size: 12.5px; }
+  .search { position: relative; flex: 1 1 220px; max-width: 340px; }
+  .search input { width: 100%; padding: 9px 34px 9px 14px; border: 1.5px solid var(--line);
+         border-radius: 999px; background: var(--wash); transition: border-color .15s, box-shadow .15s; }
+  .search input:focus { outline: 0; border-color: var(--blue);
+         box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent); }
+  .search kbd { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font: 500 11px var(--mono);
+         color: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; pointer-events: none; }
+  .search input:focus + kbd, .search input:not(:placeholder-shown) + kbd { display: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper);
+         cursor: pointer; font-weight: 500; white-space: nowrap; text-decoration: none; color: inherit;
+         transition: transform .12s, border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .btn:active { transform: scale(.96); }
+  .btn.primary, .btn.on { background: var(--blue); border-color: var(--blue); color: var(--on-blue); font-weight: 650; }
+  .btn.icon { width: 38px; padding: 8px 0; text-align: center; }
+  .meters { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .meter { min-width: 118px; font-size: 12px; color: var(--soft); }
+  .meter b { color: var(--ink); font: 700 12px var(--mono); float: right; }
+  .meter i { display: block; clear: both; height: 6px; margin-top: 5px; border-radius: 6px; background: var(--line); overflow: hidden; }
+  .meter i::after { content: ""; display: block; height: 100%; width: var(--w, 0%); border-radius: 6px;
+         background: var(--fill, var(--blue)); transition: width .5s cubic-bezier(.2,.8,.3,1); }
+  .best { font: 700 12px var(--mono); padding: 5px 10px; border-radius: 999px; background: var(--wash); white-space: nowrap; }
+
+  /* ---------- layout ---------- */
+  .shell { flex: 1; min-height: 0; display: flex; }
+  #side { flex: none; width: 250px; overflow: auto; padding: 14px 10px 30px; background: var(--paper); border-right: 1px solid var(--line); }
+  #side a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; color: inherit;
+            text-decoration: none; font-weight: 500; }
+  #side a:hover { background: var(--wash); }
+  #side a.on { background: color-mix(in srgb, var(--c, var(--blue)) 14%, var(--paper)); font-weight: 650; }
+  #side .no { flex: none; width: 26px; height: 22px; display: grid; place-items: center; border-radius: 7px;
+              font: 700 11px var(--mono); background: var(--c, var(--ink)); color: var(--on-c); }
+  #side a.plain .no { background: var(--wash); color: var(--soft); }
+  #side .tk { margin-left: auto; color: var(--easy); font-weight: 700; visibility: hidden; }
+  #side a.done .tk { visibility: visible; }
+  #side hr { border: 0; border-top: 1px solid var(--line); margin: 8px 6px; }
+  #stage { flex: 1; min-width: 0; overflow: auto; overflow-anchor: none; padding: 22px 28px 80px;
+           background: radial-gradient(circle, var(--line) 1.1px, transparent 1.3px) 0 0 / 22px 22px local, var(--wash); }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .tip { margin: 0 0 16px; color: var(--soft); font-size: 13.5px; }
+  .tip b { color: var(--ink); font-weight: 650; }
+  h2.view { margin: 0 0 4px; font-size: 24px; font-weight: 750; letter-spacing: -.01em; }
+
+  /* ---------- home grid ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 12px; }
+  .tile { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 132px; padding: 14px 14px 16px;
+          border-radius: 16px; background: var(--c); color: var(--on-c); text-decoration: none; overflow: hidden;
+          box-shadow: var(--shadow); transition: transform .14s, box-shadow .14s; animation: pop .32s cubic-bezier(.2,.8,.3,1) both;
+          animation-delay: calc(var(--i) * 18ms); }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+  .tile:hover { transform: translateY(-3px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent), var(--shadow); }
+  .tile:active { transform: scale(.98); }
+  .tile .no { font: 700 11px var(--mono); opacity: .75; }
+  .tile .t { font-size: 17px; font-weight: 750; line-height: 1.2; padding-right: 26px; }
+  .tile .gist { font-size: 12.5px; line-height: 1.35; opacity: .9; flex: 1; }
+  .tile .meta { font: 500 11px var(--mono); opacity: .85; }
+  .tile.done { background: color-mix(in srgb, var(--c) 72%, var(--paper)); }
+  .tick { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; padding: 0; border-radius: 50%;
+          border: 2px solid color-mix(in srgb, var(--on-c) 55%, transparent); background: transparent; color: transparent;
+          cursor: pointer; font: 700 13px/1 var(--sans); transition: transform .15s, background .15s; z-index: 1; }
+  .tick:hover { transform: scale(1.15); color: var(--on-c); }
+  .done > .tick { background: var(--on-c); border-color: var(--on-c); color: var(--c); }
+
+  /* ---------- topic page ---------- */
+  .back { display: none; }
+  .hero { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; padding: 20px 22px;
+          border-radius: 20px; background: var(--c); color: var(--on-c); box-shadow: var(--shadow); }
+  .hero .txt { flex: 1 1 320px; min-width: 0; }
+  .hero .no { font: 700 12px var(--mono); opacity: .8; letter-spacing: .06em; text-transform: uppercase; }
+  .hero h2 { margin: 2px 0 6px; font-size: 30px; font-weight: 750; line-height: 1.1; letter-spacing: -.015em; }
+  .hero p { margin: 0; font-size: 15px; opacity: .95; max-width: 56ch; }
+  .hero .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero .btn { background: color-mix(in srgb, var(--on-c) 14%, transparent); border-color: transparent; color: var(--on-c); font-weight: 650; }
+  .hero .btn:hover { background: color-mix(in srgb, var(--on-c) 24%, transparent); }
+  .hero .btn.is { background: var(--on-c); color: var(--c); }
+  .chips { position: sticky; top: -22px; z-index: 3; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+           margin: 12px -6px 0; padding: 8px 6px; background: color-mix(in srgb, var(--wash) 88%, transparent); backdrop-filter: blur(6px); }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper);
+           cursor: pointer; font-size: 13px; font-weight: 500; transition: background .15s, border-color .15s; }
+  .chips button:hover { border-color: var(--c); }
+  .chips button.on { background: var(--c); border-color: var(--c); color: var(--on-c); font-weight: 650; }
+  .sec { margin-top: 12px; padding: 18px 20px 20px; border-radius: 16px; background: var(--paper); border: 1.5px solid var(--line);
+         scroll-margin-top: 44px; transition: box-shadow .3s; }
+  .sec.flash { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent); }
+  .sec > h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 17px; font-weight: 750; }
+  .sec > h3 span { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px;
+         font: 700 11px var(--mono); background: color-mix(in srgb, var(--c) 16%, var(--paper)); color: var(--c); }
+  .sec h4 { margin: 18px 0 8px; font-size: 15px; font-weight: 750; }
+  .sec p { margin: 0 0 10px; }
+  .sec > :last-child, .pat > :last-child { margin-bottom: 0; }
+  .sec ul, .sec ol { margin: 0 0 10px; padding-left: 22px; }
+  .sec li { margin: 3px 0; }
+  .sec li::marker { color: var(--c); font-weight: 700; }
+  .sec code, .hit code { font: 500 .9em var(--mono); padding: 1px 5px; border-radius: 6px; background: var(--wash); border: 1px solid var(--line); }
+  .note { padding: 10px 14px; border-radius: 12px; border-left: 4px solid var(--marker); background: color-mix(in srgb, var(--marker) 16%, var(--paper)); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .facts span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; border-radius: 999px;
+         background: var(--wash); border: 1px solid var(--line); font-size: 13px; color: var(--soft); }
+
+  .nav2 { display: flex; gap: 10px; margin-top: 16px; }
+  .nav2 a { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 14px; background: var(--paper);
+         border: 1.5px solid var(--line); text-decoration: none; color: inherit; font-weight: 650; transition: border-color .15s, transform .12s; }
+  .nav2 a:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .nav2 a small { font: 500 11px var(--mono); color: var(--soft); text-transform: uppercase; letter-spacing: .06em; }
+  .nav2 a.next { text-align: right; }
+  .credit { margin: 26px 0 0; text-align: center; color: var(--soft); font-size: 12.5px; }
+
+  /* complexity pills */
+  .cx { display: inline-block; font: 700 12px var(--mono); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+        color: var(--k); background: color-mix(in srgb, var(--k) 13%, var(--paper)); transition: filter .25s; }
+  .cx.wrapok { white-space: normal; border-radius: 12px; }
+  .c1 { --k: var(--easy); } .clog { --k: var(--blue); } .cn { --k: var(--soft); } .cnlog { --k: var(--medium); } .cbad { --k: var(--hard); }
+  body.recall .hid { cursor: pointer; }
+  body.recall .hid:not(.shown) { filter: blur(7px); user-select: none; -webkit-user-select: none; }
+  body.recall .hid.shown { animation: reveal .3s; }
+  @keyframes reveal { from { transform: scale(.94); } 60% { transform: scale(1.03); } }
+
+  /* tables */
+  .tbl { overflow-x: auto; margin: 0 0 10px; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft);
+       padding: 9px 12px; background: var(--wash); white-space: nowrap; }
+  td { padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: middle; }
+  td:first-child { font-weight: 650; }
+  td code { white-space: pre-wrap; word-break: break-word; }
+  tbody tr:hover { background: color-mix(in srgb, var(--c, var(--blue)) 5%, transparent); }
+
+  /* code */
+  .code { margin: 0 0 10px; border-radius: 12px; overflow: hidden; background: #0d1322; color: #e6ebf5; }
+  .code figcaption { display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 14px; background: #161e33;
+        font: 500 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: #9fb0d0; }
+  .code figcaption button { margin-left: auto; padding: 3px 10px; border: 1px solid #334164; border-radius: 999px; background: none;
+        color: #cdd8ee; cursor: pointer; font: 500 11px var(--mono); }
+  .code figcaption button:hover { border-color: #8fb2ff; }
+  .code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 500 13px/1.6 var(--mono); tab-size: 4; }
+  .code i, td code i { font-style: normal; } td code { display: inline-block; max-width: 100%; }
+  td code .k { color: var(--blue); } td code .t { color: var(--hard); } td code .n { color: var(--medium); } td code .s { color: var(--easy); } td code .c { color: var(--soft); }
+  .code .k { color: #82aaff; } .code .t { color: #ff8fa3; } .code .n { color: #f7a072; } .code .s { color: #a8dba8; } .code .c { color: #7d8aa5; }
+
+  /* pattern cards + terms */
+  .pat { margin: 0 0 12px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--c) 45%, var(--line));
+         background: color-mix(in srgb, var(--c) 5%, var(--paper)); }
+  .pat h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 8px; font-size: 15.5px; }
+  .pat h4 small { font: 500 11.5px var(--mono); padding: 2px 9px; border-radius: 999px; color: var(--c);
+         background: color-mix(in srgb, var(--c) 14%, var(--paper)); }
+  .use { display: flex; gap: 8px; align-items: baseline; }
+  .use b { flex: none; font: 700 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+  dl.terms { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 0; margin: 0 0 10px;
+         border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  dl.terms dt, dl.terms dd { margin: 0; padding: 9px 12px; border-top: 1px solid var(--line); }
+  dl.terms dt { font-weight: 650; background: color-mix(in srgb, var(--c) 7%, var(--paper)); }
+  dl.terms dt:first-of-type, dl.terms dt:first-of-type + dd { border-top: 0; }
+
+  /* interview questions */
+  .qas { display: grid; gap: 8px; }
+  .qa { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .qa summary { display: flex; gap: 10px; padding: 11px 14px; cursor: pointer; font-weight: 650; list-style: none; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::before { content: "+"; flex: none; width: 10px; font: 700 14px/1.5 var(--mono); color: var(--c); }
+  .qa[open] summary::before { content: "–"; }
+  .qa summary:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .sec .qa p { margin: 0; padding: 0 14px 13px 34px; }
+  @media (min-width: 901px) and (max-width: 1480px) { #bigo, #iq { display: none; } }   /* the sidebar has both links */
+  .jump { display: inline-flex; margin: 0 0 16px; }
+  .sec code, .hit code { overflow-wrap: anywhere; }
+  .tile .adv { align-self: flex-start; font: 700 10px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; opacity: .85; }
+  .g-opts .q-ann, .g-opts .q-set, .g-opts .q-act, .g-opts .q-sec { font-family: var(--mono); font-size: 13px; font-weight: 500; white-space: pre-wrap; word-break: break-word; text-align: left; }
+  #side .lbl { margin: 12px 10px 4px; font: 700 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+
+  /* big-o + search */
+  .filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+  .filter button { padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer;
+         font: 700 12px var(--mono); }
+  .filter button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .sec h3 a { color: inherit; text-decoration: none; }
+  .sec h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .bo td:last-child { text-align: right; white-space: nowrap; }
+  .bo .cx + .cx { margin-left: 6px; }
+  .bo small { font: 500 10.5px var(--mono); color: var(--soft); margin: 0 4px 0 8px; text-transform: uppercase; }
+  .hit { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 12px 16px; border-radius: 14px; cursor: pointer;
+         background: var(--paper); border: 1.5px solid var(--line); transition: border-color .15s, transform .12s; }
+  .hit:hover { border-color: var(--c); transform: translateX(3px); }
+  .hit small { display: block; margin-bottom: 3px; font: 700 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--c); }
+  mark { background: var(--marker); color: #14203a; border-radius: 3px; padding: 0 1px; }
+
+  /* ---------- quiz + flashcards ---------- */
+  dialog { border: 0; padding: 0; border-radius: 22px; background: var(--paper); color: var(--ink);
+           width: min(540px, calc(100vw - 28px)); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  dialog::backdrop { background: rgba(10,16,30,.55); backdrop-filter: blur(4px); }
+  dialog[open] { animation: rise .3s cubic-bezier(.2,.8,.3,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+  .g-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px 0; }
+  .g-head select { flex: 1; min-width: 0; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--wash); }
+  .g-stat { font: 700 13px var(--mono); padding: 5px 10px; border-radius: 999px; background: var(--wash); white-space: nowrap; }
+  .g-close { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--wash); cursor: pointer; font-size: 16px; }
+  .g-track { height: 5px; margin: 14px 20px 0; border-radius: 5px; background: var(--line); overflow: hidden; }
+  .g-track i { display: block; height: 100%; width: var(--w, 0%); background: var(--blue); transition: width .35s; }
+  .g-body { padding: 22px 20px 20px; }
+  .g-kicker { margin: 0; font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .g-cue { margin: 8px 0 18px; font-size: 21px; font-weight: 750; line-height: 1.25; text-wrap: balance; min-height: 2.5em; }
+  .g-cue.long { font-size: 17px; font-weight: 650; text-wrap: pretty; }
+  .g-opts { display: grid; gap: 9px; }
+  .g-opts button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; cursor: pointer;
+           border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); font-weight: 500; font-size: 15px;
+           transition: transform .12s, border-color .15s, background .15s; animation: pop .3s both; animation-delay: calc(var(--i) * 45ms); }
+  .g-opts button kbd { font: 700 11px var(--mono); color: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; }
+  .g-opts button:not(:disabled):hover { border-color: var(--blue); transform: translateX(4px); }
+  .g-opts button:disabled { cursor: default; }
+  .g-opts .right { border-color: var(--easy); background: color-mix(in srgb, var(--easy) 14%, var(--paper)); font-weight: 650; }
+  .g-opts .wrong { border-color: var(--hard); background: color-mix(in srgb, var(--hard) 12%, var(--paper)); animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+  .g-foot { display: flex; align-items: center; gap: 12px; min-height: 42px; margin-top: 16px; }
+  .g-foot p { margin: 0; flex: 1; color: var(--soft); }
+  .g-foot p b { color: var(--ink); }
+  .g-end { text-align: center; padding: 10px 0 4px; }
+  .g-end .big { font: 750 54px/1 var(--sans); margin: 6px 0; }
+  .g-end p { color: var(--soft); margin: 6px 0 18px; }
+  .fc { display: block; width: 100%; height: 260px; padding: 0; border: 0; background: none; cursor: pointer;
+        touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .fc-in { width: 100%; height: 100%; }
+  .fc.turn .fc-in { animation: turn .34s cubic-bezier(.2,.8,.3,1); }
+  @keyframes turn { from { transform: scaleX(0); } }
+  .fc-face { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 12px; padding: 20px; text-align: center; border-radius: 18px; border: 1.5px solid var(--line); background: var(--wash); }
+  .fc-face.rear { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--paper)); }
+  .fc:not(.flip) .fc-face.rear, .fc.flip .fc-face:not(.rear) { display: none; }
+  .fc-face b { font-size: 21px; font-weight: 750; line-height: 1.25; text-wrap: balance; }
+  .fc-face.rear b { font-size: 24px; color: var(--blue); }
+  .fc-face b.long { font-size: 16px; font-weight: 650; line-height: 1.4; text-wrap: pretty; }
+  .fc-face small { font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .fc-acts { display: flex; gap: 10px; margin-top: 14px; }
+  .fc-acts .btn { flex: 1; min-height: 44px; }
+  .fc-acts .again { color: var(--hard); } .fc-acts .got { color: var(--easy); }
+  .fc-tip { margin: 12px 0 0; text-align: center; color: var(--soft); font-size: 12.5px; }
+  .tabs { display: none; }
+  .bit { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 99; }
+
+  /* ---------- phones ---------- */
+  @media (max-width: 900px) { #side { display: none; } }
+  @media (max-width: 720px) {
+    .top { padding: 10px 12px; gap: 8px 10px; }
+    .brand h1 { font-size: 15px; }
+    .brand p, .search kbd, .best { display: none; }
+    .search { flex: 1 1 80px; max-width: none; }
+    .search input { font-size: 16px; padding: 8px 12px; }
+    #play, #flash, #recall, #bigo, #iq { display: none; }
+    .btn { min-height: 40px; }
+    .meters { margin-left: 0; width: 100%; gap: 12px; }
+    .meter { flex: 1; min-width: 0; }
+    #stage { padding: 14px 12px 28px; }
+    h2.view { font-size: 20px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile { min-height: 96px; padding: 12px 12px 14px; }
+    .tile .gist { display: none; }
+    .tile .t { font-size: 15px; flex: 1; }
+    .back { display: inline-flex; align-items: center; min-height: 40px; margin: 0 0 10px; padding: 0 14px 0 10px;
+        border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); font-weight: 500; text-decoration: none; color: inherit; }
+    .hero { padding: 16px; border-radius: 16px; }
+    .hero h2 { font-size: 24px; }
+    .hero .btn { min-height: 40px; }
+    .chips { top: -14px; }
+    .sec { padding: 14px 14px 16px; border-radius: 14px; }
+    .code pre { font-size: 12px; padding: 12px; }
+    dl.terms { grid-template-columns: 1fr; }
+    dl.terms dd { border-top: 0; padding-top: 0; }
+    dl.terms dt { background: none; padding-bottom: 2px; }
+    dl.terms dt:first-of-type + dd { border-top: 0; }
+    /* wide tables turn into stacked rows */
+    table.stack thead { display: none; }
+    table.stack tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding: 10px 12px; border-top: 1px solid var(--line); }
+    table.stack tr:first-child { border-top: 0; }
+    table.stack td { padding: 0; border: 0; }
+    table.stack td:first-child { flex: 1 1 50%; order: 1; }
+    table.stack td.cxc { flex: none; order: 2; }
+    table.stack td.cxc[data-l]::before { content: attr(data-l) " "; font: 500 10.5px var(--mono); color: var(--soft); text-transform: uppercase; }
+    table.stack td.wide { flex: 1 1 100%; order: 3; color: var(--soft); }
+    table.stack td.wide[data-l]::before { content: attr(data-l) ": "; font-size: 12px; font-weight: 650; }
+    .bo td:last-child { white-space: normal; }
+    .nav2 a { padding: 10px 12px; font-size: 13.5px; }
+    .tabs { display: flex; flex: none; background: var(--paper); border-top: 1px solid var(--line);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); z-index: 5; }
+    .tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 50px; padding: 6px 2px;
+        border: 0; border-radius: 12px; background: none; color: var(--soft); font-size: 11px; font-weight: 500; cursor: pointer; }
+    .tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tabs button.on { color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); font-weight: 650; }
+    .tabs button:active { transform: scale(.95); }
+    .g-head { padding: 14px 14px 0; gap: 8px; }
+    .g-track { margin: 12px 14px 0; }
+    .g-body { padding: 18px 14px 16px; }
+    .g-cue { font-size: 19px; text-wrap: pretty; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .fc-face b { overflow-wrap: anywhere; }
+  .map dt a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .map dt a.ext { color: var(--blue); }
+  /* step flows, sample answers, level tag */
+  .flow { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--wash); }
+  .flow ol { display: flex; flex-wrap: wrap; gap: 8px 4px; margin: 0; padding: 0; list-style: none; }
+  .sec .flow li { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 13px; font-weight: 650; }
+  .flow li span { padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 8px; background: var(--paper); }
+  .flow li + li::before { content: "→"; color: var(--c); font-weight: 750; }
+  .flow figcaption { margin-top: 8px; font-size: 12.5px; color: var(--soft); }
+  .say { margin: 0 0 14px; padding: 12px 16px 14px; border-radius: 4px 16px 16px 16px; border: 1.5px solid color-mix(in srgb, var(--easy) 45%, var(--line)); background: color-mix(in srgb, var(--easy) 7%, var(--paper)); }
+  .say figcaption { margin-bottom: 4px; font: 700 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--easy); }
+  .say blockquote { margin: 0; line-height: 1.6; }
+  .say.bad { border-color: color-mix(in srgb, var(--hard) 40%, var(--line)); background: color-mix(in srgb, var(--hard) 6%, var(--paper)); }
+  .say.bad figcaption { color: var(--hard); }
+  .qa summary span { flex: 1; }
+  .lv { align-self: flex-start; flex: none; margin-top: 1px; padding: 1px 7px; border: 1px solid color-mix(in srgb, var(--c) 50%, var(--line)); border-radius: 999px; font: 700 10.5px/1.6 var(--mono); color: var(--c); }
+  @media (max-width: 350px) { .brand { flex: 1 0 100%; } }
+</style>
+<script>
+  // Analytics with consent. Visitors in Europe are asked first; elsewhere it is on by default and can be switched off
+  // from the "Analytics choices" link. Never runs on localhost or a file opened from disk.
+  (() => {
+    const GA_ID = "GTM-TQP64W46";   // Google tag ID from the Analytics install snippet (a "G-…" measurement ID also works)
+    const CLARITY_ID = "zxp51d0idk";  // Microsoft Clarity project ID
+    const KEY = "dsa-analytics";      // "yes" or "no"; one answer covers every page on this site
+    const live = location.protocol === "https:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+    // EU, EEA, UK and Switzerland by clock setting, including the EU's overseas regions. An unknown timezone is asked too.
+    const mustAsk = !tz || /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Arctic\/|Indian\/(Reunion|Mayotte)|America\/(Cayenne|Guadeloupe|Martinique|Marigot|St_Barthelemy))/.test(tz);
+    const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    const allowed = () => saved() === "yes" || (saved() !== "no" && !mustAsk);
+    const load = src => { const s = document.createElement("script"); s.async = true; s.src = src; document.head.append(s); };
+    let running = false;
+    function start() {
+      if (running || !live) return; running = true;
+      if (GA_ID) { window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+        window.gtag("js", new Date());
+        if (GA_ID.startsWith("GTM-")) load("https://www.googletagmanager.com/gtm.js?id=" + GA_ID);          // as in Google's own snippet for this tag
+        else { window.gtag("config", GA_ID); load("https://www.googletagmanager.com/gtag/js?id=" + GA_ID); } }
+      if (CLARITY_ID) { window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        load("https://www.clarity.ms/tag/" + CLARITY_ID); window.clarity("consent"); }
+    }
+    function stop() {                                  // scripts already on the page cannot be unloaded, so tell them to stop; nothing loads from the next visit
+      if (!running) return;
+      if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied" });
+      if (window.clarity) window.clarity("consent", false);
+    }
+    if (allowed()) start();
+
+    // ---- banner ----
+    let bar = null;
+    function choose(yes) { try { localStorage.setItem(KEY, yes ? "yes" : "no"); } catch {} yes ? start() : stop(); if (bar) bar.hidden = true; }
+    function ask() {
+      if (!bar) {
+        const css = document.createElement("style");
+        css.textContent = `.an-bar { position: fixed; left: 50%; translate: -50% 0; z-index: 30; display: flex; align-items: center; gap: 12px 16px; width: min(720px, calc(100vw - 24px));
+            padding: 14px 16px; border-radius: 16px; background: var(--paper, #fff); color: var(--ink, #14203a); border: 1.5px solid var(--line, #d3dcea);
+            box-shadow: 0 12px 40px rgba(0,0,0,.22); font: 400 13.5px/1.5 var(--sans, system-ui, sans-serif); }
+          .an-bar[hidden] { display: none; } .an-bar div { flex: 1; min-width: 0; } .an-bar b { display: block; font-size: 14.5px; font-weight: 750; }
+          .an-bar span { color: var(--soft, #52607a); } .an-bar i { font-style: normal; font-size: 12px; white-space: nowrap; } .an-bar p { display: flex; gap: 8px; margin: 0; flex: none; }
+          .an-bar button { padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line, #d3dcea); background: var(--paper, #fff); color: inherit; font: inherit; font-weight: 650; cursor: pointer; }
+          .an-bar button:hover { border-color: var(--blue, #1c4fd1); }
+          @media (max-width: 600px) { .an-bar { flex-direction: column; align-items: stretch; } .an-bar button { flex: 1; min-height: 42px; } }`;
+        document.head.append(css);
+        bar = document.createElement("section"); bar.className = "an-bar"; bar.setAttribute("aria-label", "Analytics choice");
+        bar.innerHTML = `<div><b>Quick question</b><span>Can we track which topics you open? It helps us build better content. Uses Google Analytics and Microsoft Clarity (clicks and scrolling).</span></div>
+          <p><button type="button" data-an="no">Nope</button><button type="button" data-an="yes">Okay</button></p>`;
+        bar.onclick = e => { const b = e.target.closest("[data-an]"); if (b) choose(b.dataset.an === "yes"); };
+        document.body.append(bar);
+      }
+      const tabs = document.querySelector("nav.tabs");                // sit above the phone tab bar where a page has one
+      bar.style.bottom = 12 + (tabs ? tabs.offsetHeight : 0) + "px"; bar.hidden = false;
+    }
+    window.analyticsChoices = ask;
+    document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-analytics-choices]")) ask(); });
+    const first = () => { if (live && mustAsk && !saved()) ask(); };
+    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", first) : first();
+  })();
+</script>
+</head>
+<body>
+<!-- seo:noscript:start (read by crawlers and assistants that do not run scripts; hidden in a normal browser) -->
+<noscript>
+  <h1>DBMS Quick Revision</h1>
+  <p>Interactive DBMS revision for SDE-1 to SDE-2: 11 topics on ER models, normal forms, transactions, locks, crash recovery, B+ trees and NoSQL, 76 interview questions, flashcards and quizzes.</p>
+  <h2>Topics</h2>
+  <ul><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#dbms">DBMS Basics &amp; ER Models</a>: Why not files, three levels, and turning a drawing into tables.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#dependencies">Keys, Dependencies &amp; Normal Forms</a>: Find candidate keys with closures, and tell 3NF from BCNF.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#algebra">Relational Algebra &amp; SQL</a>: The few operations behind every query, and the famous “for all” question.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#designcase">Design a Schema: Library</a>: From a short story to tables, with rules the database enforces.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#acid">How a Database Keeps ACID</a>: The log, crash recovery, and what isolation levels allow.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#schedules">Schedules &amp; Serializability</a>: Is this mix of two transactions safe? Draw the graph.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#dblocks">Locks &amp; Deadlocks in a Database</a>: Shared and exclusive, two-phase locking, and what to do about deadlocks.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#recovery">Crash Recovery</a>: Redo, undo, and the three passes over the log.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#storage">Pages, Files &amp; B+ Tree Splits</a>: How rows lie on disk, and how B+ trees and LSM trees write.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#dbengine">Indexes &amp; How a Query Runs</a>: B+ trees, clustered indexes, join methods and the optimizer.</li><li><a href="https://priynshuchouhn.github.io/dbms-quick-revision/#nosql">NoSQL, CAP &amp; Choosing a Database</a>: Four families, what they give up, and how to decide.</li></ul>
+  <h2>Related pages</h2>
+  <ul><li><a href="https://priynshuchouhn.github.io/os-quick-revision/">Operating Systems Quick Revision</a>: Interactive operating systems revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/networks-quick-revision/">Computer Networks Quick Revision</a>: Interactive computer networks revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/hr-quick-revision/">HR &amp; Behavioural Quick Revision</a>: Interactive HR and behavioural interview prep for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/microservices-quick-revision/">Microservices, Kafka &amp; Redis Quick Revision</a>: Interactive microservices, Kafka and Redis revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/testing-quick-revision/">Testing Quick Revision</a>: Interactive software testing revision for SDE-1 to SDE-2.</li><li><a href="https://priynshuchouhn.github.io/java-quick-revision/">Java Quick Revision</a>: Java revision guide: collections, threads, JVM.</li><li><a href="https://priynshuchouhn.github.io/spring-boot-quick-revision/">Spring Boot Quick Revision</a>: Spring Boot revision guide with annotations.</li><li><a href="https://priynshuchouhn.github.io/hld-quick-revision/">HLD Quick Revision</a>: System design revision guide with design problems.</li><li><a href="https://priynshuchouhn.github.io/lld-quick-revision/">LLD Quick Revision</a>: Low-level design guide with worked Java designs.</li><li><a href="https://priynshuchouhn.github.io/sql-quick-revision/">SQL Quick Revision</a>: SQL revision guide with runnable queries.</li><li><a href="https://priynshuchouhn.github.io/dsa-quick-revision/">DSA Quick Revision</a>: Data structures and algorithms revision guide.</li></ul>
+  <p>This page needs JavaScript for its interactive features.</p>
+</noscript>
+<!-- seo:noscript:end -->
+<header class="top">
+  <div class="brand" id="brand">
+    <h1>DBMS Quick <mark>Revision</mark></h1>
+    <p>11 topics: ER models, normal forms, transactions.</p>
+  </div>
+  <label class="search">
+    <input id="q" type="search" placeholder="Search anything…" aria-label="Search every topic">
+    <kbd>/</kbd>
+  </label>
+  <div class="actions">
+    <button class="btn primary" id="play">▶ Quiz me</button>
+    <button class="btn" id="flash" title="One fact per card: tap to flip, swipe to sort">Flashcards</button>
+    <button class="btn" id="recall" title="Blur definitions and code; tap one to reveal it">Hide answers</button>
+    <button class="btn" id="bigo" title="Every topic and the guide that covers it">Topic map</button>
+    <button class="btn" id="iq" title="Every interview question in the guide on one page">Interview Q&amp;A</button>
+    <button class="btn icon" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme">◐</button>
+  </div>
+  <div class="meters">
+    <span class="best" id="best" title="Best quiz streak"></span>
+    <div class="meter" id="m-rev">Revised <b></b><i></i></div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav id="side" aria-label="Topics"></nav>
+  <main id="stage"></main>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <button id="t-home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Topics</button>
+  <button id="t-bigo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500l5.500-2.500 6 2.500 5.500-2.500v13.500l-5.500 2.500-6-2.500-5.500 2.500z"/><path d="M9 4v13.500M15 6.500V20"/></svg>Map</button>
+  <button id="t-cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="12" height="16" rx="2"/><path d="M4 7v10"/></svg>Cards</button>
+  <button id="t-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z"/></svg>Quiz</button>
+  <button id="t-hide" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.500-6.500S21.500 12 21.500 12s-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Hide</span></button>
+</nav>
+
+<dialog id="game" aria-label="Quiz">
+  <div class="g-head">
+    <select id="g-topic" aria-label="Quiz topic"></select>
+    <span class="g-stat" id="g-score" title="Score this round">0</span>
+    <span class="g-stat" id="g-streak" title="Current streak">🔥 0</span>
+    <button class="g-close" id="g-close" aria-label="Close quiz">✕</button>
+  </div>
+  <div class="g-track"><i id="g-bar"></i></div>
+  <div class="g-body" id="g-body"></div>
+</dialog>
+
+<dialog id="cards" aria-label="Flashcards">
+  <div class="g-head">
+    <select id="c-topic" aria-label="Flashcard topic"></select>
+    <span class="g-stat" id="c-count" title="Cards you knew">0/0</span>
+    <button class="g-close" id="c-close" aria-label="Close flashcards">✕</button>
+  </div>
+  <div class="g-track"><i id="c-bar"></i></div>
+  <div class="g-body" id="c-body"></div>
+</dialog>
+
+<script>
+/* Content. One object per topic: id, t: title, g: starts a sidebar group, gist, s: sections of { h: heading, b: blocks }.
+   Blocks: {p} paragraph, {note}, {ul}, {ol}, {code, cap, l: language}, {terms: [[term, definition]]},
+           {tb: {hd, rows, term}} table, {qa: [[question, answer, 2 if it is an SDE-2 question]]},
+           {flow: [step, step], cap}, {say: "sample answer", cap, bad: true for a weak one}.
+   Markup inside text: **bold** and `code`. "// →" in the code shows what that line prints. */
+const T = [
+{ id: "dbms", g: "Design", t: "DBMS Basics & ER Models", gist: "Why not files, three levels, and turning a drawing into tables.", s: [
+  { h: "Files or a DBMS", b: [
+    { tb: { hd: ["", "Plain files", "DBMS"], rows: [
+      ["Same data twice", "Common", "Avoided with good design"],
+      ["Two people write at once", "One may lose work", "Transactions"],
+      ["Crash halfway", "Broken file", "Recovered from the log"],
+      ["Rules", "In every program", "In one place: constraints"],
+      ["Search", "Write code", "One query"] ] } } ] },
+  { h: "Three levels", b: [
+    { tb: { hd: ["Level", "Shows"], term: true, k: "Which level is this?", rows: [
+      ["External", "What one group of users sees, such as a view"],
+      ["Conceptual (logical)", "All tables, columns and relationships"],
+      ["Internal (physical)", "Files, pages and indexes on disk"] ] } },
+    { p: "**Physical data independence:** add an index and no query changes. **Logical data independence:** add a column and old views still work. The second is harder." } ] },
+  { h: "ER model to tables", b: [
+    { terms: [
+      ["Entity", "A thing you store, such as a student."],
+      ["Weak entity", "Cannot be identified alone, such as room 5 without its building."],
+      ["Cardinality", "How many on each side: 1:1, 1:N or M:N."],
+      ["Multivalued attribute", "One thing with several values, such as phone numbers."] ] },
+    { tb: { hd: ["In the drawing", "In tables"], rows: [
+      ["1 : N", "Foreign key on the **N** side"],
+      ["M : N", "A third table with both keys"],
+      ["1 : 1", "Foreign key on either side, with `UNIQUE`"],
+      ["Multivalued attribute", "Its own table"],
+      ["Weak entity", "Owner’s key becomes part of its primary key"] ] } } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["DBMS vs RDBMS?", "A DBMS stores and manages data in any form. An RDBMS stores it in related tables with keys and SQL, such as PostgreSQL."],
+    ["Why use a DBMS and not files?", "Less duplicate data, safe use by many people at once, recovery after a crash, access rights and quick search."],
+    ["How do you store a many-to-many relationship?", "With a third table that holds both foreign keys, such as `enrolment(student_id, course_id)`."],
+    ["What is a weak entity?", "One that needs its owner to be identified. Its key includes the owner’s key."],
+    ["Schema vs instance?", "The schema is the design and changes rarely. The instance is the data at this moment."],
+    ["What is data independence?", "You can change one level without changing the one above, for example add an index without touching queries.", 2] ] } ] } ] },
+
+{ id: "dependencies", t: "Keys, Dependencies & Normal Forms", gist: "Find candidate keys with closures, and tell 3NF from BCNF.", s: [
+  { h: "Kinds of key", b: [
+    { terms: [
+      ["Super key", "Any set of columns that identifies a row, even with extra ones."],
+      ["Candidate key", "The same, but nothing can be left out."],
+      ["Primary key", "The one you choose. Never null."],
+      ["Alternate key", "One that could have been chosen but was not."],
+      ["Foreign key", "Points to a row in another table."],
+      ["Surrogate key", "An artificial ID with no meaning, such as 1, 2, 3."] ] } ] },
+  { h: "Closure: find the keys", b: [
+    { p: "`A → B` means: if you know A, you know B. The **closure** of a set is everything you can find out from it. If that is all columns, the set is a super key." },
+    { cap: "Candidate keys of R(A,B,C,D,E)", code:
+`class Keys {
+    record Fd(String from, String to) {}
+
+    static String closure(String start, List<Fd> fds) {
+        var known = new TreeSet<Character>();
+        for (char c : start.toCharArray()) known.add(c);
+        for (boolean grew = true; grew; ) {
+            grew = false;
+            for (Fd f : fds)
+                if (f.from().chars().allMatch(c -> known.contains((char) c)))
+                    for (char c : f.to().toCharArray()) grew |= known.add(c);
+        }
+        return known.stream().map(String::valueOf).collect(Collectors.joining());
+    }
+
+    static List<String> candidateKeys(String all, List<Fd> fds) {
+        var sets = new ArrayList<String>();
+        for (int m = 1; m < 1 << all.length(); m++) {
+            var s = new StringBuilder();
+            for (int i = 0; i < all.length(); i++) if ((m >> i & 1) == 1) s.append(all.charAt(i));
+            sets.add(s.toString());
+        }
+        sets.sort(Comparator.comparing(String::length).thenComparing(s -> s));   // small ones first
+        var keys = new ArrayList<String>();
+        for (String s : sets)
+            if (closure(s, fds).equals(all) && keys.stream().noneMatch(k -> k.chars().allMatch(c -> s.indexOf(c) >= 0)))
+                keys.add(s);
+        return keys;
+    }
+
+    public static void main(String[] args) {
+        var fds = List.of(new Fd("A", "BC"), new Fd("CD", "E"), new Fd("B", "D"), new Fd("E", "A"));
+        System.out.println(closure("B", fds));              // → BD
+        System.out.println(candidateKeys("ABCDE", fds));    // → [A, E, BC, CD]
+    }
+}` },
+    { note: "By hand: a column that is **never on a right side** must be in every key. Start from those." } ] },
+  { h: "Normal forms in one line each", b: [
+    { tb: { hd: ["Form", "Rule", "Typical break"], rows: [
+      ["1NF", "One value per cell", "`phones = \"98.., 99..\"`"],
+      ["2NF", "No column depends on **part** of a key", "Key (student, course), but name depends on student only"],
+      ["3NF", "No column depends on another **non-key** column", "`pin → city` in the user table"],
+      ["BCNF", "Every determinant is a super key", "Teacher decides subject, key is (student, subject)"],
+      ["4NF", "No two independent lists in one table", "Hobbies and languages of a person together"] ] } },
+    { p: "A split is **lossless** if the shared columns are a key of at least one part. 3NF can always be reached without losing data or rules. **BCNF may lose a dependency**, and that is why many designs stop at 3NF." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Super key vs candidate key vs primary key?", "A super key identifies a row. A candidate key does it with no extra column. The primary key is the candidate you pick."],
+    ["Primary key vs unique key?", "Both forbid duplicates. A table has one primary key, which is never null. It can have many unique keys, and most databases allow nulls there."],
+    ["Explain 1NF, 2NF and 3NF quickly.", "One value per cell. No dependency on part of the key. No dependency on another non-key column."],
+    ["What problems does normalization fix?", "Update, insert and delete anomalies: the same fact in many rows, facts you cannot store alone, and facts lost by accident."],
+    ["3NF vs BCNF?", "BCNF is stricter: every determinant must be a super key. 3NF allows an exception if the right side is part of a candidate key.", 2],
+    ["When would you denormalize?", "When reads are heavy and joins are too slow, and you accept the work of keeping copies in sync. Measure first.", 2],
+    ["What is a lossless split?", "Joining the parts gives exactly the original rows. True if the common columns are a key of one part.", 2] ] } ] } ] },
+
+{ id: "algebra", t: "Relational Algebra & SQL", gist: "The few operations behind every query, and the famous “for all” question.", s: [
+  { h: "The operations", b: [
+    { tb: { hd: ["Operation", "Does", "In SQL"], rows: [
+      ["Selection σ", "Keeps some **rows**", "`WHERE`"],
+      ["Projection π", "Keeps some **columns**, without duplicates", "`SELECT DISTINCT`"],
+      ["Union ∪, difference −", "Combines or subtracts two tables with the same columns", "`UNION`, `EXCEPT`"],
+      ["Product ×", "Every row with every row", "`CROSS JOIN`"],
+      ["Join ⋈", "Product, then keep matching pairs", "`JOIN ... ON`"],
+      ["Rename ρ", "New name", "`AS`"],
+      ["Division ÷", "Who has **all** of them?", "`HAVING COUNT` or double `NOT EXISTS`"] ] } },
+    { note: "Careful with the names: **selection** in algebra is `WHERE`, not `SELECT`." } ] },
+  { h: "Which students took all courses?", b: [
+    { cap: "Division in SQL", l: "sql", code:
+`WITH course(id) AS (VALUES ('os'), ('dbms')),
+     took(student, course) AS (VALUES ('asha','os'), ('asha','dbms'), ('ravi','os'))
+SELECT student
+FROM took
+WHERE course IN (SELECT id FROM course)
+GROUP BY student
+HAVING COUNT(DISTINCT course) = (SELECT COUNT(*) FROM course);
+-- → asha` },
+    { p: "In words: count the different courses of each student and compare with the number of all courses." } ] },
+  { h: "Why the optimizer loves algebra", b: [
+    { p: "Different expressions can give the same result, so the database picks the cheap one. Most important rule: **filter early**." },
+    { cap: "Same answer, very different work", code:
+`long orders = 1_000_000, users = 10_000, usersInPune = 100;
+System.out.println(orders * users);          // → 10000000000
+System.out.println(orders * usersInPune);    // → 100000000` },
+    { p: "First pair everything and then filter: 10 billion pairs. Filter the users first: 100 million. (A hash join avoids most pairs, but the rule stays the same.)" } ] },
+  { h: "Two languages", b: [
+    { terms: [
+      ["Relational algebra", "Tells **how**: a sequence of steps."],
+      ["Relational calculus", "Tells **what** you want, and leaves out the way. SQL is close to this."],
+      ["Natural join", "Matches all columns with the same name. Risky, because a new column can change the result."],
+      ["Outer join", "Also keeps rows without a partner."] ] } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Selection vs projection?", "Selection picks rows by a condition. Projection picks columns."],
+    ["Join vs Cartesian product?", "The product pairs every row with every row. A join keeps only the pairs that match."],
+    ["Which operations are basic?", "Selection, projection, union, difference, product and rename. Join, intersection and division can be built from them."],
+    ["Relational algebra vs calculus?", "Algebra is a procedure of steps. Calculus only describes the result. For safe queries they can express the same things."],
+    ["How do you write “for all” in SQL?", "Group and compare the count, or say “there is no course that the student did not take” with two `NOT EXISTS`.", 2],
+    ["What does predicate pushdown mean?", "Moving the filter as close to the table as possible, so that later steps get fewer rows.", 2] ] } ] } ] },
+
+{ id: "designcase", t: "Design a Schema: Library", gist: "From a short story to tables, with rules the database enforces.", s: [
+  { h: "How to go about it", b: [
+    { ol: ["Ask what the system must answer: who has this book? What is overdue?", "Underline the **nouns**: book, copy, member, loan.", "Set the relationships: one book has many copies.", "Choose keys, then check 3NF.", "Put rules into **constraints**.", "Add indexes for the questions from step 1."] },
+    { note: "The usual mistake here: mixing **book** and **copy**. The library has one title, but five copies of it, and you borrow a copy." } ] },
+  { h: "The tables", b: [
+    { cap: "PostgreSQL", l: "sql", code:
+`CREATE TABLE book (
+    isbn  VARCHAR(13) PRIMARY KEY,
+    title TEXT NOT NULL
+);
+CREATE TABLE copy (
+    id   INTEGER PRIMARY KEY,
+    isbn VARCHAR(13) NOT NULL REFERENCES book
+);
+CREATE TABLE member (
+    id    INTEGER PRIMARY KEY,
+    email TEXT NOT NULL UNIQUE
+);
+CREATE TABLE loan (
+    id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    copy_id     INTEGER NOT NULL REFERENCES copy,
+    member_id   INTEGER NOT NULL REFERENCES member,
+    due_on      DATE NOT NULL,
+    returned_on DATE
+);
+-- a copy can be out only once at a time
+CREATE UNIQUE INDEX one_open_loan ON loan (copy_id) WHERE returned_on IS NULL;
+CREATE INDEX loan_by_member ON loan (member_id);` },
+    { p: "The partial unique index is the best part. Two people click “borrow” in the same second, and the **database** refuses the second one. No check in the app can promise that." } ] },
+  { h: "Answer the questions", b: [
+    { cap: "Overdue today", l: "sql", code:
+`SELECT m.email, b.title, l.due_on
+FROM loan l
+JOIN copy c   ON c.id = l.copy_id
+JOIN book b   ON b.isbn = c.isbn
+JOIN member m ON m.id = l.member_id
+WHERE l.returned_on IS NULL AND l.due_on < CURRENT_DATE
+ORDER BY l.due_on;` } ] },
+  { h: "Questions they add", b: [
+    { tb: { hd: ["“And what if…”", "Answer"], rows: [
+      ["A book has several authors?", "Tables `author` and `book_author` (M:N)"],
+      ["Members can reserve a title?", "`reservation(isbn, member_id, created_at)`: the title, not the copy"],
+      ["The fine per day changes?", "Save the amount with the loan, not only the rule"],
+      ["We want the history?", "Loans are never deleted, only closed"],
+      ["A member is removed?", "Do not cascade into loans. Mark as inactive, remove personal data"] ] } } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["How do you start a schema design?", "With the questions it must answer. Then things, relationships, keys, normal forms, constraints and indexes."],
+    ["Natural or surrogate key?", "Surrogate if the natural one can change or is long, such as an email. Still put `UNIQUE` on the natural one."],
+    ["Where do business rules belong: app or database?", "Rules that must never break go into the database as constraints. The app repeats them for friendly messages."],
+    ["How do you store order status changes?", "The current status in the order, plus a history table with status, time and who changed it."],
+    ["`ON DELETE CASCADE`: good or bad?", "Good for parts that cannot live alone, such as order lines. Dangerous for things like payments or history.", 2],
+    ["How do you make sure that only one loan is open for a copy?", "A unique index on the copy that covers only open loans. Without partial indexes: lock the copy row first, then check.", 2],
+    ["Bookings must not overlap. How?", "In PostgreSQL an exclusion constraint on room and time range. Elsewhere, lock the room row and then check.", 2] ] } ] } ] },
+
+{ id: "acid", g: "Transactions", t: "How a Database Keeps ACID", gist: "The log, crash recovery, and what isolation levels allow.", s: [
+  { h: "Four promises, and who keeps them", b: [
+    { tb: { hd: ["Promise", "Meaning", "Kept by"], rows: [
+      ["Atomicity", "All or nothing", "Undo information"],
+      ["Consistency", "Rules stay true", "Constraints and your code"],
+      ["Isolation", "Others do not disturb you", "Locks and MVCC"],
+      ["Durability", "Committed means kept", "The write-ahead log and `fsync`"] ] } } ] },
+  { h: "Write-ahead log", b: [
+    { p: "Rule: write the change to the **log** first, then change the data page. The log is written in order, so it is quick. The real pages can go to disk later." },
+    { flow: ["Change", "Append to log", "fsync the log", "Tell the client: committed", "Pages to disk later"], cap: "After a crash, the log is enough to repair everything" },
+    { terms: [
+      ["Redo", "Repeat committed changes that had not reached the data files."],
+      ["Undo", "Remove changes of transactions that never finished."],
+      ["Checkpoint", "A moment when changed pages are saved, so recovery has less to replay."] ] } ] },
+  { h: "Isolation levels", b: [
+    { tb: { hd: ["Level", "Dirty read", "Non-repeatable read", "Phantom"], rows: [
+      ["Read uncommitted", "Possible", "Possible", "Possible"],
+      ["Read committed", "No", "Possible", "Possible"],
+      ["Repeatable read", "No", "No", "Possible in the standard"],
+      ["Serializable", "No", "No", "No"] ] } },
+    { terms: [
+      ["Dirty read", "You see data that another transaction has not committed."],
+      ["Non-repeatable read", "You look at one row two times, and its value is different."],
+      ["Phantom", "You run the same search twice and new rows appear."],
+      ["Write skew", "Two transactions check the same rule, change different rows, and together they break it."] ] },
+    { note: "PostgreSQL and Oracle start with **read committed**, MySQL (InnoDB) with **repeatable read**. In PostgreSQL, repeatable read also stops phantoms, but not write skew." } ] },
+  { h: "Two-phase locking or MVCC", b: [
+    { tb: { hd: ["", "Two-phase locking", "MVCC"], rows: [
+      ["Idea", "First only take locks, then only release them", "Keep old versions of a row"],
+      ["Reader and writer", "Block each other", "Do not block each other"],
+      ["Price", "Waiting, deadlocks", "Old versions must be cleaned (vacuum)"] ] } },
+    { p: "Do not confuse two-phase **locking** (one database) with two-phase **commit** (many databases)." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Explain ACID with an example.", "A bank transfer: both changes or none (A), the total stays right (C), others do not see it half done (I), and it survives a crash (D)."],
+    ["Dirty read vs phantom read?", "Dirty: you read uncommitted data. Phantom: the same search returns new rows the second time."],
+    ["What is a write-ahead log?", "Changes are written to a log before the data files. After a crash the database replays it."],
+    ["What are the isolation levels?", "Read uncommitted, read committed, repeatable read and serializable. Each is safer and allows less at the same time."],
+    ["Why can readers and writers work together in PostgreSQL?", "MVCC. A writer makes a new version of the row. Readers keep seeing the old one that fits their snapshot.", 2],
+    ["What is write skew?", "Two doctors are on call and one must stay. Both check “two are on call”, and both leave. Fix: serializable, or lock the rows you checked.", 2],
+    ["Which isolation level would you choose?", "The default of the database for most work. Stronger, or an explicit lock, only where a rule spans several rows. With serializable, be ready to retry.", 2],
+    ["The commit is slow. Which part?", "Often the `fsync` of the log. Databases group several commits into one, and you can send rows in batches.", 2] ] } ] } ] },
+
+{ id: "schedules", t: "Schedules & Serializability", gist: "Is this mix of two transactions safe? Draw the graph.", s: [
+  { h: "The words", b: [
+    { terms: [
+      ["Schedule", "The order in which the steps of several transactions run."],
+      ["Serial", "One transaction after another. Always correct, but slow."],
+      ["Serializable", "Mixed, but with the same result as some order one after another."],
+      ["Conflict", "Two steps of different transactions on the same item, and at least one writes."] ] },
+    { p: "Two steps that do not conflict can swap places. If you can swap your way to a serial schedule, it is **conflict serializable**." } ] },
+  { h: "The test: precedence graph", b: [
+    { ol: ["One node for each transaction.", "Arrow T1 → T2 if a step of T1 conflicts with a **later** step of T2.", "No circle: safe. Circle: not conflict serializable."] },
+    { cap: "Check a schedule", code:
+`class Precedence {
+    record Op(char kind, int tx, char item) {}
+
+    static List<Op> parse(String s) {                    // "r1(A) w2(A)"
+        return Arrays.stream(s.split(" ")).map(x -> new Op(x.charAt(0), x.charAt(1) - '0', x.charAt(3))).toList();
+    }
+    static Map<Integer, Set<Integer>> graph(List<Op> ops) {
+        var g = new TreeMap<Integer, Set<Integer>>();
+        for (int i = 0; i < ops.size(); i++)
+            for (int j = i + 1; j < ops.size(); j++) {
+                Op a = ops.get(i), b = ops.get(j);
+                if (a.tx() != b.tx() && a.item() == b.item() && (a.kind() == 'w' || b.kind() == 'w'))
+                    g.computeIfAbsent(a.tx(), k -> new TreeSet<>()).add(b.tx());
+            }
+        return g;
+    }
+    static boolean reaches(Map<Integer, Set<Integer>> g, int from, int to, Set<Integer> seen) {
+        for (int next : g.getOrDefault(from, Set.of()))
+            if (next == to || seen.add(next) && reaches(g, next, to, seen)) return true;
+        return false;
+    }
+    static boolean serializable(String s) {
+        var g = graph(parse(s));
+        return g.keySet().stream().noneMatch(t -> reaches(g, t, t, new HashSet<>()));
+    }
+
+    public static void main(String[] args) {
+        String lost = "r1(A) r2(A) w1(A) w2(A)", fine = "r1(A) w1(A) r2(A) r1(B) w2(A) w1(B)";
+        System.out.println(graph(parse(lost)) + " " + serializable(lost));   // → {1=[2], 2=[1]} false
+        System.out.println(graph(parse(fine)) + " " + serializable(fine));   // → {1=[2]} true
+    }
+}` },
+    { p: "The first one is the **lost update**: both read the same value, and the second write wipes out the first." } ] },
+  { h: "Can we undo it?", b: [
+    { tb: { hd: ["Kind of schedule", "Rule"], rows: [
+      ["Recoverable", "If T2 read from T1, T2 commits only after T1"],
+      ["Cascadeless", "Read only what is already committed"],
+      ["Strict", "Neither read nor overwrite before the other has ended"] ] } },
+    { p: "Each is stricter than the one above. Without the first rule, T2 could commit data from T1, and then T1 rolls back: nobody can repair that." } ] },
+  { h: "View serializable", b: [
+    { p: "A wider idea: each transaction reads the same values and the last writes are the same. Every conflict serializable schedule is also view serializable, but not the other way round. The difference appears only with **blind writes**, that is, writing without reading. Testing it is NP-complete, so databases do not." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is a serializable schedule?", "Transactions overlap, but the result is the same as if they ran one after another in some order."],
+    ["Which steps are in conflict?", "Steps of different transactions on the same item where at least one is a write: RW, WR and WW."],
+    ["How do you test for conflict serializability?", "Draw the precedence graph. If it has no cycle, the schedule is conflict serializable, and a topological order gives the serial order."],
+    ["What is a lost update?", "Two transactions read the same value and both write. The first write is overwritten. Use an atomic update, a row lock or a version column."],
+    ["What is a cascading rollback?", "T1 rolls back, so all that read its uncommitted data must roll back too. Reading only committed data avoids it.", 2],
+    ["Conflict vs view serializable?", "Conflict is easy to test and stricter. View allows a few more schedules with blind writes, but the test is too expensive.", 2] ] } ] } ] },
+
+{ id: "dblocks", t: "Locks & Deadlocks in a Database", gist: "Shared and exclusive, two-phase locking, and what to do about deadlocks.", s: [
+  { h: "Two basic locks", b: [
+    { tb: { hd: ["Held \\ wanted", "Shared (read)", "Exclusive (write)"], rows: [
+      ["Shared", "OK", "Wait"],
+      ["Exclusive", "Wait", "Wait"] ] } },
+    { terms: [
+      ["Granularity", "How much is locked at once: row, page or whole table."],
+      ["Intention lock", "A note on the table: “I hold something further down.” Saves checking every row."],
+      ["Gap lock", "Protects the space between index entries, so nobody can insert there. InnoDB uses it."],
+      ["Lock escalation", "Many small ones are replaced by a big one, to save memory. SQL Server does this."] ] } ] },
+  { h: "Two-phase locking", b: [
+    { flow: ["Growing: only take locks", "Lock point", "Shrinking: only give back"], cap: "This guarantees conflict serializable schedules" },
+    { tb: { hd: ["Kind", "Gives back", "Result"], rows: [
+      ["Basic 2PL", "After the lock point", "Serializable, but cascading rollbacks are possible"],
+      ["Strict 2PL", "Exclusive locks only at the end", "No cascading rollbacks"],
+      ["Rigorous 2PL", "All locks only at the end", "Simplest to get right"],
+      ["Conservative 2PL", "Takes all at the start", "No deadlock, but you must know them all"] ] } },
+    { note: "2PL does **not** prevent deadlocks. Only the conservative kind does." } ] },
+  { h: "Deadlock", b: [
+    { cap: "Two transfers, opposite order", l: "txt", code:
+`Session 1                                Session 2
+UPDATE acc SET ... WHERE id = 1;
+                                         UPDATE acc SET ... WHERE id = 2;
+UPDATE acc SET ... WHERE id = 2;  waits
+                                         UPDATE acc SET ... WHERE id = 1;  deadlock!` },
+    { p: "The database sees the circle in its **wait-for graph**, picks a victim and rolls it back. Your app must catch that error and try the whole transaction again." },
+    { cap: "The cure: always lock in the same order", l: "sql", code:
+`CREATE TABLE acc (id INTEGER PRIMARY KEY, paise BIGINT NOT NULL CHECK (paise >= 0));
+INSERT INTO acc VALUES (1, 5000), (2, 0);
+
+BEGIN;
+SELECT id FROM acc WHERE id IN (2, 1) ORDER BY id FOR UPDATE;   -- smallest ID first, always
+UPDATE acc SET paise = paise - 1000 WHERE id = 1;
+UPDATE acc SET paise = paise + 1000 WHERE id = 2;
+COMMIT;` },
+    { tb: { hd: ["By age (older = started first)", "Older wants a lock of a younger", "Younger wants a lock of an older"], rows: [
+      ["Wait-die", "Waits", "Is rolled back"],
+      ["Wound-wait", "Rolls the younger back", "Waits"] ] } } ] },
+  { h: "Optimistic or pessimistic", b: [
+    { tb: { hd: ["", "Pessimistic", "Optimistic"], rows: [
+      ["Idea", "Lock first", "Check a version at the end"],
+      ["SQL", "`SELECT ... FOR UPDATE`", "`UPDATE ... WHERE id = 1 AND version = 7`"],
+      ["Good when", "Many want the same row", "Clashes are rare"],
+      ["If it clashes", "Others wait", "0 rows changed: load again and retry"] ] } } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Shared vs exclusive lock?", "Many can hold a shared lock to read. Only one can hold an exclusive lock to write, and nobody else at the same time."],
+    ["What is two-phase locking?", "A transaction first only takes locks and later only releases them. That makes the schedule serializable."],
+    ["How does a database handle a deadlock?", "It finds a circle of waiting transactions and rolls one back. Others wait only until a timeout."],
+    ["How do you avoid deadlocks in your app?", "Lock rows in a fixed order, keep transactions short, have good indexes, and retry the victim."],
+    ["Optimistic vs pessimistic locking?", "Optimistic checks a version when writing. Pessimistic locks before reading. Choose by how often clashes happen."],
+    ["Why can a missing index cause lock problems?", "In InnoDB, an update locks the index entries it scans. Without an index it scans and locks the whole table.", 2],
+    ["Strict vs rigorous 2PL?", "Strict keeps exclusive locks until the end. Rigorous keeps shared ones too.", 2],
+    ["Wait-die vs wound-wait?", "Both use age, so no circle can form. In wait-die the older waits and the younger gives up. In wound-wait the older pushes the younger out.", 2] ] } ] } ] },
+
+{ id: "recovery", t: "Crash Recovery", gist: "Redo, undo, and the three passes over the log.", s: [
+  { h: "What can go wrong with the pages?", b: [
+    { p: "Changes are made in memory first. When the power fails, the disk can be wrong in two ways:" },
+    { tb: { hd: ["Policy", "Means", "Then you need"], rows: [
+      ["Steal", "Uncommitted pages may go to disk", "**Undo**"],
+      ["No-steal", "They may not", "No undo, but lots of memory"],
+      ["Force", "All pages go to disk at commit", "No redo, but slow commits"],
+      ["No-force", "Pages may go later", "**Redo**"] ] } },
+    { p: "Most databases use **steal and no-force**, because it is the fastest. So the log must support both undo and redo. PostgreSQL is different: old row versions stay in the table, so it needs no undo step." } ] },
+  { h: "ARIES: three passes", b: [
+    { flow: ["Analysis: what was open, which pages were changed?", "Redo: repeat everything", "Undo: take back what did not commit"], cap: "“Repeat history”, then remove the losers" },
+    { terms: [
+      ["LSN", "The number of a log record. Each page keeps the last one that changed it, so nothing is applied twice."],
+      ["Dirty page", "Changed in memory, but not yet saved."],
+      ["Compensation record", "Written while undoing, so a second crash does not undo it again."],
+      ["Fuzzy checkpoint", "Notes the current state without stopping the others."] ] } ] },
+  { h: "Try it", b: [
+    { cap: "Recover from a log", code:
+`class Recover {
+    record Rec(int lsn, String tx, String item, int before, int after) {}   // item null: commit
+
+    static Map<String, Integer> run(Map<String, Integer> disk, Map<String, Integer> pageLsn, List<Rec> log) {
+        var data = new TreeMap<>(disk);
+        var winners = log.stream().filter(r -> r.item() == null).map(Rec::tx).collect(Collectors.toSet());   // analysis
+        for (Rec r : log)                                                    // redo, forwards
+            if (r.item() != null && r.lsn() > pageLsn.getOrDefault(r.item(), 0)) data.put(r.item(), r.after());
+        for (Rec r : log.reversed())                                         // undo, backwards
+            if (r.item() != null && !winners.contains(r.tx())) data.put(r.item(), r.before());
+        return data;
+    }
+
+    public static void main(String[] args) {
+        var log = List.of(new Rec(1, "T1", "A", 100, 60), new Rec(2, "T2", "C", 5, 9),
+                new Rec(3, "T1", "B", 0, 40), new Rec(4, "T1", null, 0, 0));      // T1 commits, then the power fails
+        // on disk: T2’s change is already there, T1’s changes are not
+        System.out.println(run(Map.of("A", 100, "B", 0, "C", 9), Map.of("C", 2), log));   // → {A=60, B=40, C=5}
+    }
+}` } ] },
+  { h: "Crash is not the worst case", b: [
+    { tb: { hd: ["Failure", "Helps"], rows: [
+      ["Process or power fails", "The log, by itself"],
+      ["Disk is broken", "Backup plus archived log, or a replica"],
+      ["Someone deleted the wrong rows", "Point-in-time recovery to a minute before. A replica does **not** help: it deleted them too"] ] } },
+    { note: "A backup that was never restored is only a hope. Practise it." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is the write-ahead rule?", "The log record must be on disk before the changed page, and before the commit is confirmed."],
+    ["Redo vs undo?", "Redo repeats committed changes that are missing on disk. Undo removes changes of transactions that did not commit."],
+    ["What is a checkpoint for?", "Recovery can start there and not at the beginning of the log, so the restart is quick."],
+    ["Is a replica a backup?", "No. A wrong `DELETE` reaches the replica in seconds. You need backups and the archived log to go back in time."],
+    ["What are the three phases of ARIES?", "Analysis finds open transactions and dirty pages. Redo repeats history. Undo takes back the ones that did not commit.", 2],
+    ["What do steal and no-force mean?", "Steal: uncommitted pages may be written to disk. No-force: committed pages need not be. Fast, but the log needs undo and redo.", 2],
+    ["What is point-in-time recovery?", "Restore the last full backup, then replay the archived log up to the chosen moment.", 2] ] } ] } ] },
+
+{ id: "storage", g: "Storage & speed", t: "Pages, Files & B+ Tree Splits", gist: "How rows lie on disk, and how B+ trees and LSM trees write.", s: [
+  { h: "Everything is a page", b: [
+    { p: "The database reads and writes whole **pages**: 8 KB in PostgreSQL, 16 KB in InnoDB. Often used ones stay in memory, in the **buffer pool**." },
+    { cap: "The sum exams love", code:
+`int rows = 1_000_000, rowBytes = 200, pageBytes = 8_192;
+int perPage = pageBytes / rowBytes;                       // blocking factor
+int pages = (int) Math.ceil((double) rows / perPage);
+System.out.println(perPage + " rows, " + pages + " pages");       // → 40 rows, 25000 pages
+System.out.println(pages / 2 + " reads on average to find one row without an index");
+// → 12500 reads on average to find one row without an index
+System.out.println((int) Math.ceil(Math.log(pages) / Math.log(2)) + " if the file is sorted");   // → 15 if the file is sorted` } ] },
+  { h: "Ways to lay out a file", b: [
+    { tb: { hd: ["File", "Insert", "Find by key", "Range"], rows: [
+      ["Heap: anywhere there is room", "Quick", "Read all", "Read all"],
+      ["Sorted", "Slow, must keep order", "Binary search", "Very good"],
+      ["Hash", "Quick", "One or two pages", "Read all"],
+      ["B+ tree", "Good", "3 to 4 pages", "Very good"] ] } },
+    { terms: [
+      ["Row store", "Keeps all columns of a record together. Good for apps that load one record."],
+      ["Column store", "Keeps the values of one field together. Good for sums over millions of records, and packs well."],
+      ["Buffer pool", "The part of memory where the database keeps pages."] ] } ] },
+  { h: "Insert into a B+ tree", b: [
+    { ol: ["Walk from the root down to the right leaf.", "Room left? Put it in, sorted. Done.", "Full? **Split** the leaf in two and copy the middle key up.", "Parent full too? Split it as well, and move its middle key up.", "If the root splits, the tree grows by one level."] },
+    { p: "So the tree grows **at the top**, and all leaves are always at the same depth. Growing keys such as 1, 2, 3 fill page after page. Random keys split pages all over the place." } ] },
+  { h: "B+ tree or LSM tree", b: [
+    { flow: ["Write to log and memory", "Memory full: write a sorted file", "Merge files in the background"], cap: "LSM tree: only sequential writes" },
+    { tb: { hd: ["", "B+ tree", "LSM tree"], rows: [
+      ["Writes", "Change pages in place", "Always append, very quick"],
+      ["Reads", "One path", "May look into several files. Bloom filters help"],
+      ["Extra work", "Page splits", "Compaction in the background"],
+      ["Used by", "PostgreSQL, MySQL, Oracle", "Cassandra, RocksDB, HBase"] ] } } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["Why does a database read pages and not single rows?", "The disk works in blocks, and neighbours are often needed too. One read brings many rows."],
+    ["What is the buffer pool?", "Memory for pages. Reads look there first, and changed pages are written to disk later."],
+    ["Row store vs column store?", "Rows for apps that read and write whole records. Columns for reports that sum a few fields over many records."],
+    ["What happens when a B+ tree leaf is full?", "It splits in two, and the middle key goes up to the parent. This may continue up to the root."],
+    ["B+ tree vs LSM tree?", "A B+ tree is better for reads and mixed work. An LSM tree is better for very many writes, but needs compaction.", 2],
+    ["What is write amplification?", "One small change causes much more writing: a whole page, the log, or several merges later.", 2],
+    ["Why does deleting rows not make the file smaller?", "The space is marked as free and used again later. To shrink the file, the table must be rewritten.", 2] ] } ] } ] },
+
+{ id: "dbengine", t: "Indexes & How a Query Runs", gist: "B+ trees, clustered indexes, join methods and the optimizer.", s: [
+  { h: "Why a B+ tree", b: [
+    { p: "One node is one disk page and holds hundreds of keys, so the tree is very **flat**." },
+    { cap: "How many levels?", code:
+`long rows = 100_000_000;
+int fanOut = 300;                                   // keys per page
+int levels = 1;
+for (long reach = fanOut; reach < rows; reach *= fanOut) levels++;
+System.out.println(levels);                         // → 4
+
+System.out.println(Math.round(Math.log(rows) / Math.log(2)));   // → 27` },
+    { p: "Four page reads instead of 27 steps in a binary tree, and the top levels are already in memory. All values are in the leaves, and the leaves are linked, so **range searches** are quick." } ] },
+  { h: "Clustered or not", b: [
+    { tb: { hd: ["", "Clustered", "Non-clustered (secondary)"], rows: [
+      ["Leaf holds", "The row itself", "A pointer to the row"],
+      ["Per table", "One", "Many"],
+      ["Example", "InnoDB primary key", "Any other index"] ] } },
+    { terms: [
+      ["Covering index", "Has every column the query needs, so the table is not touched."],
+      ["Hash index", "Quick for `=`, useless for ranges and sorting."],
+      ["Selectivity", "How well a column narrows the result. Email is good, gender is poor."],
+      ["Dense index", "One entry for every row, not only one per block."] ] },
+    { note: "In InnoDB, a secondary index stores the **primary key**, not an address. So a long primary key makes every index bigger." } ] },
+  { h: "The path of a query", b: [
+    { flow: ["Parser: is the SQL valid?", "Rewriter: views, simplify", "Optimizer: compare plans", "Executor: run the best", "Rows"], cap: "The optimizer guesses the cost from table statistics. Old statistics give bad plans" },
+    { tb: { hd: ["Join method", "How", "Best when"], rows: [
+      ["Nested loop", "For each row, look up the other table", "One side is small and the other has an index"],
+      ["Hash join", "Build a hash table from the smaller side", "Large tables, `=` only, no useful order"],
+      ["Merge join", "Walk through two sorted lists", "Both sides are already sorted"] ] } } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["What is an index?", "An extra, sorted structure that finds rows without reading the whole table. Reads get faster, writes a little slower."],
+    ["B-tree vs B+ tree?", "In a B+ tree, data is only in the leaves and the leaves are linked. So more keys fit in a node and range scans are quick."],
+    ["Clustered vs non-clustered index?", "Clustered keeps the rows in key order, so there is one per table. Non-clustered is separate and points to the rows."],
+    ["Why not index every column?", "Each index takes space and must be updated on every insert, update and delete."],
+    ["Why might the database ignore your index?", "Few rows in the table, too many rows match, a function around the column, `LIKE '%x'`, or old statistics.", 2],
+    ["Hash join vs nested loop?", "Nested loop is good for a few rows with an index. A hash join is good for large sets joined with `=`.", 2],
+    ["Why are random UUIDs poor primary keys in InnoDB?", "Rows are stored in key order, so random keys land all over the tree, split pages and make every secondary index larger. UUIDv7 grows with time and avoids most of this.", 2] ] } ] } ] },
+
+{ id: "nosql", t: "NoSQL, CAP & Choosing a Database", gist: "Four families, what they give up, and how to decide.", s: [
+  { h: "Four families", b: [
+    { tb: { hd: ["Family", "Good at", "Example"], term: true, k: "Which kind of database?", rows: [
+      ["Key-value", "One lookup by ID, extremely quick: sessions, carts", "Redis, DynamoDB"],
+      ["Document", "Nested JSON that is loaded as a whole: product pages", "MongoDB"],
+      ["Wide column", "Huge write load with known queries: events, messages", "Cassandra"],
+      ["Graph", "Many steps from friend to friend: fraud, recommendations", "Neo4j"] ] } } ] },
+  { h: "SQL or NoSQL", b: [
+    { tb: { hd: ["", "Relational", "NoSQL (typical)"], rows: [
+      ["Design starts with", "The data", "The **queries**"],
+      ["Joins", "Yes", "Few or none, so data is stored twice"],
+      ["Transactions", "Over many tables", "Often only one record. Some offer more"],
+      ["Schema", "Checked when writing", "Checked by your code when reading"],
+      ["More machines", "Needs work or a special product", "Built in"] ] } },
+    { note: "Good default: a relational database until you can name the reason against it. PostgreSQL also stores and indexes JSON." } ] },
+  { h: "CAP in two sentences", b: [
+    { p: "When the network between copies breaks (**P**), you must choose: refuse some requests so that nobody sees old data (**C**), or answer with what you have (**A**). Without a broken network, you can have both." },
+    { terms: [
+      ["CP system", "Prefers no answer to a wrong one. Money, stock."],
+      ["AP system", "Prefers an old answer to none. Likes, feeds."],
+      ["Eventual consistency", "Without new writes, all copies become the same after some time."],
+      ["BASE", "The relaxed counterpart to ACID: basically available, soft state, and the same everywhere in the end."],
+      ["PACELC", "Adds: even when all is well, you choose between a quick answer and the newest one."] ] },
+    { p: "The C in CAP is **not** the C in ACID. In CAP it means that all copies look like one. In ACID it means that your rules hold." } ] },
+  { h: "Interview questions", b: [ { qa: [
+    ["When would you choose NoSQL?", "Known simple queries at a huge scale, very many writes, or data that is naturally one document. Not only because the schema is unclear."],
+    ["What are the types of NoSQL databases?", "Key-value, document, wide column and graph."],
+    ["Explain the CAP theorem.", "If copies cannot talk to each other, you either refuse requests to stay consistent or answer with maybe old data."],
+    ["ACID vs BASE?", "ACID gives strict guarantees for each transaction. BASE accepts that copies differ for a while, to stay available."],
+    ["“NoSQL has no schema.” True?", "The database does not check it, but your code still expects a shape. So the schema lives in the code, and old records must be handled.", 2],
+    ["Embed or reference in a document database?", "Embed what is read together, belongs to one parent and stays small. Reference what grows without limit or is shared.", 2],
+    ["Is PostgreSQL CA?", "The label does not help. On one machine there is no network between copies. With replicas you choose by sync or async copying.", 2] ] } ] } ] },
+];
+
+// Quiz questions of their own: { topic id: [[question, right answer, wrong, wrong, wrong]] }.
+const QUIZ = {
+storage: [["Which file layout is worst for finding one row by key?", "Heap", "Hash", "B+ tree", "Sorted"],
+  ["A B+ tree grows by one level when…", "the root splits", "a leaf gets a new row", "a row is deleted", "a range is read"]],
+designcase: [["What does a library member borrow?", "A copy", "A title", "An ISBN", "An author"],
+  ["Two people borrow the same copy in the same second. What is the safest stop?", "A unique index on open loans", "A check in the app", "A disabled button", "A nightly job"],
+  ["The key could be an email address. What is wise?", "Use an artificial ID and make the email unique", "Use the email as primary key everywhere", "Use no key", "Use name and birthday"],
+  ["Several authors for one book. What do you add?", "A table that links books and authors", "Columns author1, author2, author3", "A list in one text column", "A copy of the book for each author"]],
+dblocks: [["Which kind of 2PL cannot deadlock?", "Conservative", "Basic", "Strict", "Rigorous"],
+  ["Wait-die: a younger transaction wants a lock of an older one. What happens?", "The younger is rolled back", "The younger waits", "The older is rolled back", "Both go on"],
+  ["`UPDATE ... WHERE id = 1 AND version = 7` changes 0 rows. Meaning?", "Someone else was quicker: load again", "The database is down", "A deadlock", "The row is locked"]],
+};
+
+// Topic map: [category, { where: "topic|topic" }]. "hld#caching" points to the topic caching in the hld guide, no # means this guide.
+const MAP = [
+["Design", { dbms: "DBMS vs files|Three-level architecture|ER model", dependencies: "Keys|Functional dependencies|Closure|1NF to BCNF", algebra: "Selection and projection|Joins|Division|Predicate pushdown", designcase: "Library schema|Constraints|Partial unique index", "sql#keys": "Constraints in SQL", "sql#normalization": "Normalization with examples" }],
+["Transactions", { acid: "ACID|Write-ahead log|Isolation levels|MVCC", schedules: "Conflict serializable|Precedence graph|Lost update|Recoverable schedules", dblocks: "Shared and exclusive locks|Two-phase locking|Deadlock|Optimistic vs pessimistic", recovery: "Undo and redo|ARIES|Checkpoint|Point-in-time recovery", "sql#concurrency": "Row locks in InnoDB", "spring-boot#transactions": "Transactions in Spring" }],
+["Storage and speed", { storage: "Pages and buffer pool|File organization|B+ tree split|LSM tree|Row vs column store", dbengine: "B+ tree|Clustered index|Join methods|Query optimizer", "sql#optimization": "Slow queries and EXPLAIN" }],
+["Writing SQL", { "sql#joins": "Joins", "sql#subqueries": "Subqueries", "sql#windows": "Window functions", "sql#views-indexes": "Views", "sql#procedures": "Stored procedures", "sql#triggers-events": "Triggers" }],
+["More than one machine", { nosql: "NoSQL types|CAP|BASE|SQL vs NoSQL", "hld#databases": "Choosing a database", "hld#replication": "Sharding and replication", "hld#consistency": "Consistency models", "microservices#rediscore": "Redis" }],
+];
+
+const TITLES = {"hld#consistency": "CAP & Consistency", "hld#databases": "Choosing a Database", "hld#replication": "Replication, Sharding & Scaling a DB", "microservices#rediscore": "Redis: Why It Is Fast & Data Types", "spring-boot#transactions": "Transactions", "sql#concurrency": "MVCC & Locking Inside", "sql#joins": "Joins", "sql#keys": "Keys & Constraints", "sql#normalization": "Normalization", "sql#optimization": "Query Optimization", "sql#procedures": "Stored Procedures & Functions", "sql#subqueries": "Subqueries", "sql#triggers-events": "Triggers & Scheduled Events", "sql#views-indexes": "Views & Indexes", "sql#windows": "Window Functions"};   // topic names in the other guides
+// ---------- helpers ----------
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+const plain = s => String(s).replace(/\*\*|`/g, "");
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+                set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root = document.documentElement, stage = $("#stage"), side = $("#side"), q = $("#q");
+T.forEach((t, i) => { t.i = i; t.h = (212 + i * 47) % 360; });
+
+const LANG = {                                        // tiny highlighters: [comments, text, numbers, special, keywords]
+  java: [/\/\/[^\n]*|\/\*[\s\S]*?\*\//, /"""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)'/, /\b\d[\d_]*(?:\.\d+)?L?\b/, /@(?!interface)[A-Z]\w*/,
+         /@interface\b|\b(?:abstract|boolean|break|case|catch|class|continue|default|do|double|else|enum|extends|false|final|finally|for|if|implements|import|instanceof|int|interface|long|new|null|package|private|protected|public|record|return|static|super|switch|this|throw|throws|true|try|var|void|while)\b/],
+  prop: [/(?:^|(?<=\s))#[^\n]*/, /"[^"\n]*"|\$\{[^}\n]*\}/, /(?<=[=:]\s?)\d[\d.]*\b/, /\btrue\b|\bfalse\b/, /^[ \t]*[\w.\[\]-]+(?==|:(?:\s|$))/],
+  sh:   [/(?:^|(?<=\s))#[^\n]*/, /"[^"\n]*"|'[^'\n]*'/, /(?!)/, /(?<=\s)-{1,2}[A-Za-z][\w.\-]*/, /^[ \t]*(?:FROM|WORKDIR|COPY|USER|EXPOSE|ENTRYPOINT|curl|java|\.\/mvnw)\b|(?<=\s)java(?= -)/],
+  sql:  [/--[^\n]*/, /'[^'\n]*'/, /\b\d+\b/, /(?!)/, /\b(?:SELECT|FROM|WHERE|LIMIT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|ON|CONFLICT|DO|NOTHING|BEGIN|COMMIT|FOR|SKIP|LOCKED|ORDER|INDEX|UNIQUE|AND|IN|IS|EXPLAIN|TEXT|TIMESTAMPTZ|CREATE|TABLE|PRIMARY|KEY|NOT|NULL|CHECK|GENERATED|BY|DEFAULT|AS|IDENTITY|BIGINT|VARCHAR|NUMERIC|INTEGER|UUID)\b/],
+  xml:  [/<!--[\s\S]*?-->/, /"[^"\n]*"/, /(?!)/, /(?!)/, /<\/?[\w.\-]+|\/?>/],
+  c:    [/\/\/[^\n]*|\/\*[\s\S]*?\*\//, /"(?:[^"\\\n]|\\.)*"|<\w[\w\/]*\.h>/, /\b\d+\b/, /^#\w+/, /\b(?:int|char|void|return|if|else|for|while|struct|sizeof)\b/],
+  redis: [/(?:^|(?<=\s))#[^\n]*/, /"[^"\n]*"/, /(?<=\s)\d+\b/, /(?!)/, /^[A-Z]{2,}\b/],
+  lua:  [/--[^\n]*/, /'[^'\n]*'/, /\b\d+\b/, /\b(?:KEYS|ARGV)\b/, /\b(?:if|then|else|end|return|local|and|or|not)\b/],
+  txt:  [/(?:^|(?<=\s))\/\/[^\n]*/, /(?!)/, /(?!)/, /(?!)/, /(?!)/],
+  http: [/(?!)/, /"[^"\n]*"/, /\b\d+(?:\.\d+)?\b/, /\b(?:GET|POST|PUT|PATCH|DELETE)\b|HTTP\/1\.1/, /^[A-Z][A-Za-z\-]+(?=: )/],
+};
+const LRE = Object.fromEntries(Object.entries(LANG).map(([k, a]) => [k, new RegExp(a.map(r => `(${r.source})`).join("|"), "gm")]));
+function hl(src, lang) {
+  const re = LRE[lang] || LRE.java; re.lastIndex = 0;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    out += esc(src.slice(last, m.index)); last = re.lastIndex;
+    out += `<i class="${m[1] ? "c" : m[2] ? "s" : m[3] ? "n" : m[4] ? "t" : "k"}">${esc(m[0])}</i>`;
+  }
+  return out + esc(src.slice(last));
+}
+// ---------- study items (drive the quiz and the flashcards) ----------
+const ITEMS = [], seen = new Set();
+function add(it) { const k = [it.ti, it.kind, it.cue, it.right].join("|"); if (!seen.has(k)) { seen.add(k); ITEMS.push(it); } }
+const QA = [];                                        // rows for the interview page
+T.forEach(t => t.s.forEach((sec, si) => sec.b.forEach(b => {
+  if (b.tb && b.tb.term) b.tb.rows.forEach(r => add({ ti: t.i, kind: b.tb.kind || "term", cue: plain(r[1]), right: plain(r[0]), front: plain(r[0]), back: plain(r[1]), k: b.tb.k || "Which one is this?" }));
+  if (b.terms) b.terms.forEach(([term, def]) => add({ ti: t.i, kind: "term", cue: plain(def), right: plain(term), front: plain(term), back: plain(def), k: "Which term is this?" }));
+  if (b.pat) add({ ti: t.i, kind: "pat", cue: plain(b.pat.use), right: b.pat.t, front: b.pat.t, back: plain(b.pat.use), k: "What would you use?" });
+  if (b.qa) b.qa.forEach(([ask, ans, lv]) => { QA.push({ ti: t.i, ask, ans, lv });
+    add({ ti: t.i, kind: "qa", cue: plain(ask), right: plain(ans), front: plain(ask), back: plain(ans), k: "Interview question" }); });
+})));
+T.forEach(t => (QUIZ[t.id] || []).forEach(([ask, right, ...wrong]) => add({ ti: t.i, kind: "mcq", cue: plain(ask), right: plain(right), wrong: wrong.map(plain), k: "Pick the best answer" })));
+const inTopic = (it, ti) => it.ti === ti;
+const count = ti => ITEMS.filter(it => it.kind !== "mcq" && inTopic(it, ti)).length;
+function qaList(rows, openQ) {
+  const w = el("div", "qas");
+  rows.forEach(([ask, ans, lv], i) => { const d = el("details", "qa", `<summary><span>${md(ask)}</span>${lv ? `<b class="lv">SDE-2</b>` : ""}</summary><p>${md(ans)}</p>`); d.open = i === openQ; w.append(d); });
+  return w;
+}
+
+// ---------- progress ----------
+let done = new Set(store.get("dbms-revision-done", []));
+function showProgress() {
+  const n = T.filter(t => done.has(t.id)).length, m = $("#m-rev");
+  m.querySelector("b").textContent = `${n}/${T.length}`; m.querySelector("i").style.setProperty("--w", n / T.length * 100 + "%");
+  $("#best").textContent = "🔥 best " + store.get("dbms-revision-best", 0);
+  $$("[data-topic]").forEach(e => e.classList.toggle("done", done.has(e.dataset.topic)));
+  $$(".hero .mark").forEach(b => { const on = done.has(b.dataset.id); b.classList.toggle("is", on); b.textContent = on ? "✓ Revised" : "Mark as revised"; });
+}
+function toggleDone(id, at) {
+  done.has(id) ? done.delete(id) : done.add(id);
+  store.set("dbms-revision-done", [...done]); showProgress();
+  if (done.has(id) && at) { const r = at.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, done.size === T.length ? 60 : 18); }
+}
+function burst(x, y, n = 16) {
+  if (calm) return;
+  for (let i = 0; i < n; i++) {
+    const b = el("i", "bit"); b.style.cssText = `left:${x}px;top:${y}px;background:hsl(${Math.random() * 360} 80% 58%)`;
+    document.body.append(b);
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 110;
+    b.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 },
+               { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 60}px) rotate(${Math.random() * 540}deg)`, opacity: 0 }],
+              { duration: 700 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => b.remove();
+  }
+}
+
+// ---------- rendering ----------
+function codeFig(src, cap, lang) {
+  const f = el("figure", "code"), c = el("figcaption", "", esc(cap || "Java")), b = el("button", "", "Copy");
+  b.onclick = () => { const ok = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1200); };
+    navigator.clipboard ? navigator.clipboard.writeText(src).then(ok, () => b.textContent = "Select & copy") : (b.textContent = "Select & copy"); };
+  c.append(b); f.append(c, el("pre", "hid", hl(src, lang)));
+  return f;
+}
+function table(tb) {
+  const mono = tb.mono || [], wide = tb.hd.length > 1, lab = j => tb.hd.length > 2 && !tb.term && tb.hd[j] ? ` data-l="${esc(tb.hd[j])}"` : "";
+  const w = el("div", "tbl"), t = el("table", wide ? "stack" : "");
+  t.innerHTML = `<thead><tr>${tb.hd.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` + tb.rows.map(r => "<tr>" + r.map((v, j) =>
+    mono.includes(j) ? `<td${j ? ` class="wide"${lab(j)}` : ""}><code>${esc(v)}</code></td>`
+    : `<td${j ? ` class="wide"${lab(j)}` : ""}>${j && tb.term ? `<span class="hid">${md(v)}</span>` : md(v)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+  w.append(t); return w;
+}
+const flowFig = (steps, cap) => el("figure", "flow", `<ol>${steps.map(x => `<li><span>${md(x)}</span></li>`).join("")}</ol>` + (cap ? `<figcaption>${md(cap)}</figcaption>` : ""));
+const sayFig = b => el("figure", "say" + (b.bad ? " bad" : ""), `<figcaption>${esc(b.cap || (b.bad ? "Weak answer" : "Sample answer"))}</figcaption><blockquote class="hid">${md(b.say)}</blockquote>`);
+function block(b) {
+  if (b.flow) return flowFig(b.flow, b.cap);
+  if (b.say) return sayFig(b);
+  if (b.p) return el("p", "", md(b.p));
+  if (b.note) return el("p", "note", md(b.note));
+  if (b.sub) return el("h4", "", md(b.sub));
+  if (b.ul) return el("ul", "", b.ul.map(x => `<li>${md(x)}</li>`).join(""));
+  if (b.ol) return el("ol", "", b.ol.map(x => `<li>${md(x)}</li>`).join(""));
+  if (b.code) return codeFig(b.code, b.cap, b.l);
+  if (b.qa) return qaList(b.qa, openQ);
+  if (b.tb) return table(b.tb);
+  if (b.terms) return el("dl", "terms", b.terms.map(([k, v]) => `<dt>${md(k)}</dt><dd><span class="hid">${md(v)}</span></dd>`).join(""));
+  if (b.pat) {
+    const p = b.pat, a = el("article", "pat");
+    a.append(el("h4", "", esc(p.t) + (p.for ? `<small>${esc(p.for)}</small>` : "")));
+    if (p.p) a.append(el("p", "", md(p.p)));
+    if (p.use) a.append(el("p", "use", `<b>Use case</b><span class="hid">${md(p.use)}</span>`));
+    if (p.ol) a.append(el("ol", "", p.ol.map(x => `<li>${md(x)}</li>`).join("")));
+    if (p.code) a.append(codeFig(p.code, p.cap, p.l));
+    return a;
+  }
+  return el("div");
+}
+const CREDIT = `<p class="credit">Designed by Priyanshu Chouhan</p><p class="credit" style="margin-top:8px;font-size:12px">This page uses Google Analytics and Microsoft Clarity to see how it is used. <button type="button" data-analytics-choices style="padding:0;border:0;background:none;color:var(--blue);font:inherit;font-weight:650;text-decoration:underline;cursor:pointer">Analytics choices</button></p>`;
+
+function renderSide(cur) {
+  side.innerHTML = `<a href="#" class="plain${cur === "home" ? " on" : ""}"><span class="no">▦</span>All topics</a>
+    <a href="#topic-map" class="plain${cur === "topic-map" ? " on" : ""}"><span class="no">→</span>Topic map</a>
+    <a href="#interview" class="plain${cur === "interview" ? " on" : ""}"><span class="no">Q</span>Interview Q&amp;A</a><hr>` +
+    T.map(t => `${t.g ? `<p class="lbl">${t.g}</p>` : ""}<a href="#${t.id}" class="hue${cur === t.id ? " on" : ""}" style="--h:${t.h}" data-topic="${t.id}">
+      <span class="no">${String(t.i + 1).padStart(2, "0")}</span>${esc(t.t)}<span class="tk">✓</span></a>`).join("");
+  const on = $("a.on", side); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+}
+function renderHome() {
+  const w = el("div", "wrap"); w.style.maxWidth = "1100px";
+  w.append(el("p", "tip", "Pick a topic to revise it, then answer its interview questions out loud before opening them. Tick the circle once the topic sticks. <b>Hide answers</b> blurs every definition and code block so you can test yourself first. Questions tagged <b>SDE-2</b> go deeper: for SDE-1, know the others first. In the code, <b>→</b> shows what a line prints."),
+    Object.assign(el("a", "btn jump", `${QA.length} interview questions →`), { href: "#interview" }));
+  const g = el("div", "grid");
+  T.forEach(t => {
+    const a = el("a", "tile hue"); a.href = "#" + t.id; a.dataset.topic = t.id; a.style.cssText = `--h:${t.h};--i:${t.i}`;
+    a.innerHTML = `<span class="no">${String(t.i + 1).padStart(2, "0")}</span><span class="t">${esc(t.t)}</span>
+      <span class="gist">${esc(t.gist)}</span><span class="meta">${count(t.i)} cards</span>`;
+    const tk = el("button", "tick", "✓"); tk.title = "Mark as revised"; tk.setAttribute("aria-label", `Mark ${t.t} as revised`);
+    tk.onclick = e => { e.preventDefault(); e.stopPropagation(); toggleDone(t.id, tk); };
+    a.append(tk); g.append(a);
+  });
+  w.append(g); w.insertAdjacentHTML("beforeend", CREDIT);
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = 0;
+}
+let spy = null, openQ = -1;
+function renderTopic(t, jump) {
+  const w = el("div", "wrap");
+  w.append(Object.assign(el("a", "back", "← All topics"), { href: "#" }));
+  const hero = el("section", "hero");
+  hero.innerHTML = `<div class="txt"><div class="no">Topic ${String(t.i + 1).padStart(2, "0")} of ${T.length}</div><h2>${esc(t.t)}</h2><p>${esc(t.gist)}</p></div>
+    <div class="acts"><button class="btn mark" data-id="${t.id}"></button>${count(t.i) ? `<button class="btn" data-go="quiz">▶ Quiz</button><button class="btn" data-go="cards">Flashcards</button>` : ""}</div>`;
+  hero.onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    b.dataset.go === "quiz" ? openGame() : b.dataset.go === "cards" ? openCards() : toggleDone(t.id, b); };
+  w.append(hero);
+  const chips = el("div", "chips"); w.append(chips);
+  t.s.forEach((sec, si) => {
+    const s = el("section", "sec"); s.id = "s-" + si;
+    s.append(el("h3", "", `<span>${si + 1}</span>${esc(sec.h)}`));
+    sec.b.forEach(b => s.append(block(b)));
+    w.append(s);
+    const c = el("button", "", esc(sec.h)); c.onclick = () => s.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    chips.append(c);
+  });
+  const prev = T[t.i - 1], next = T[t.i + 1], nav = el("div", "nav2");
+  nav.innerHTML = (prev ? `<a href="#${prev.id}"><small>← Previous</small>${esc(prev.t)}</a>` : "<span style='flex:1'></span>") +
+                  (next ? `<a class="next" href="#${next.id}"><small>Next →</small>${esc(next.t)}</a>` : `<a class="next" href="#"><small>Done →</small>All topics</a>`);
+  w.append(nav); w.insertAdjacentHTML("beforeend", CREDIT);
+  stage.replaceChildren(w); stage.className = "hue"; stage.style.setProperty("--h", t.h); stage.scrollTop = 0;
+  spy = () => { const top = stage.getBoundingClientRect().top + 70; let on = 0;
+    $$(".sec", w).forEach((s, i) => { if (s.getBoundingClientRect().top <= top) on = i; });
+    if (chips.children[on].classList.contains("on")) return;
+    [...chips.children].forEach((c, i) => c.classList.toggle("on", i === on));
+    chips.scrollLeft = chips.children[on].offsetLeft - 40; };
+  spy();
+  if (jump != null) { const s = $("#s-" + jump, w); if (s) { s.scrollIntoView({ block: "start" }); s.classList.add("flash"); setTimeout(() => s.classList.remove("flash"), 1400); } }
+}
+stage.addEventListener("scroll", () => spy && spy(), { passive: true });
+
+const GUIDES = { dsa: "DSA", sql: "SQL", "spring-boot": "Spring Boot", hld: "HLD", lld: "LLD", java: "Java", os: "Operating Systems", networks: "Networks", dbms: "DBMS", hr: "HR", microservices: "Microservices", testing: "Testing" };
+let only = "all";
+function renderMap() {
+  const w = el("div", "wrap"), n = [0, 0];
+  const secs = MAP.map(([cat, o], i) => {
+    const rows = Object.entries(o).map(([k, v]) => { const [g, id] = k.split("#"), names = v.split("|"); n[id ? 1 : 0] += names.length;
+      const t = id ? null : T.find(x => x.id === g);
+      return { ext: !!id, names, href: id ? `../${g}-quick-revision/#${id}` : "#" + g, to: id ? GUIDES[g] + ": " + TITLES[k] : t.t }; })
+      .filter(x => only === "all" || x.ext === (only === "other"));
+    if (!rows.length) return null;
+    const s = el("section", "sec hue", `<h3><span>${i + 1}</span>${esc(cat)}</h3>`); s.style.setProperty("--h", (212 + i * 47) % 360);
+    s.append(el("dl", "terms map", rows.map(x => `<dt><a href="${x.href}"${x.ext ? ' class="ext"' : ""}>${esc(x.to)}${x.ext ? " ↗" : ""}</a></dt><dd>${x.names.map(esc).join(", ")}</dd>`).join("")));
+    return s;
+  }).filter(Boolean);
+  w.append(el("h2", "view", "Topic map"), el("p", "tip", `${n[0] + n[1]} topics for a DBMS round. <b>${n[0]}</b> are explained in this guide. The other <b>${n[1]}</b> are already in a sister guide, so they are linked and not repeated here.`));
+  const f = el("div", "filter");
+  [["all", "All"], ["here", "In this guide"], ["other", "In other guides"]].forEach(([k, label]) => { const b = el("button", k === only ? "on" : "", label); b.onclick = () => { only = k; renderMap(); }; f.append(b); });
+  w.append(f, ...secs);
+  const keep = stage.dataset.view === "topic-map" ? stage.scrollTop : 0;
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = keep;
+}
+let level = "all";
+function renderInterview() {
+  const w = el("div", "wrap");
+  w.append(el("h2", "view", "Interview questions"), el("p", "tip", `${QA.length} questions. Say your answer out loud first, then tap to compare.`));
+  const lv = { all: x => true, one: x => !x.lv, two: x => x.lv }, f = el("div", "filter");
+  [["all", "All"], ["one", "SDE-1"], ["two", "SDE-2"]].forEach(([k, label]) => { const b = el("button", k === level ? "on" : "", `${label} ${QA.filter(lv[k]).length}`); b.onclick = () => { level = k; renderInterview(); }; f.append(b); });
+  w.append(f);
+  T.forEach(t => {
+    const rows = QA.filter(x => x.ti === t.i && lv[level](x)); if (!rows.length) return;
+    const s = el("section", "sec hue", `<h3><span>${t.i + 1}</span><a href="#${t.id}">${esc(t.t)}</a></h3>`); s.style.setProperty("--h", t.h);
+    s.append(qaList(rows.map(x => [x.ask, x.ans, x.lv]))); w.append(s);
+  });
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = 0;
+}
+
+// ---------- search ----------
+const INDEX = [];
+T.forEach(t => t.s.forEach((sec, si) => {
+  const put = (s, qi) => INDEX.push({ ti: t.i, si, qi, text: plain(s) });
+  put(sec.h);
+  sec.b.forEach(b => {
+    if (b.p) put(b.p); if (b.note) put(b.note); if (b.say) put(b.say); if (b.flow) put(b.flow.join(" → ")); if (b.sub) put(b.sub);
+    (b.ul || b.ol || []).forEach(x => put(x));
+    if (b.terms) b.terms.forEach(([k, v]) => put(k + ": " + v));
+    if (b.tb) b.tb.rows.forEach(r => put(r.join("  ·  ")));
+    if (b.pat) { put(b.pat.t + (b.pat.for ? " (" + b.pat.for + ")" : "") + (b.pat.p ? ": " + b.pat.p : "")); if (b.pat.use) put("Use case: " + b.pat.use); (b.pat.ol || []).forEach(x => put(x)); }
+    if (b.qa) b.qa.forEach(([k, v], i) => put(k + " " + v, i));
+  });
+}));
+function renderSearch(term) {
+  const w = el("div", "wrap"), low = term.toLowerCase();
+  const hits = INDEX.filter(x => x.text.toLowerCase().includes(low));
+  w.append(el("h2", "view", `${hits.length} match${hits.length === 1 ? "" : "es"}`),
+           el("p", "tip", hits.length ? "Tap a result to jump to that section." : "Nothing matches that search. Try a shorter word."));
+  hits.slice(0, 80).forEach(x => {
+    const t = T[x.ti], i = x.text.toLowerCase().indexOf(low), from = Math.max(0, i - 60);
+    const snip = (from ? "…" : "") + esc(x.text.slice(from, i)) + "<mark>" + esc(x.text.slice(i, i + term.length)) + "</mark>" + esc(x.text.slice(i + term.length, i + term.length + 120));
+    const b = el("button", "hit hue", `<small>${esc(t.t)} · ${esc(t.s[x.si].h)}</small>${snip}`); b.style.setProperty("--h", t.h);
+    b.onclick = () => { q.value = ""; pending = x.si; openQ = x.qi ?? -1; location.hash === "#" + t.id ? route() : (location.hash = t.id); };
+    w.append(b);
+  });
+  if (hits.length > 80) w.append(el("p", "tip", `Showing the first 80 of ${hits.length}.`));
+  stage.replaceChildren(w); stage.className = ""; stage.scrollTop = 0;
+}
+
+// ---------- routing ----------
+let pending = null, current = null;
+const VIEWS = { "topic-map": renderMap, interview: renderInterview };
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1)), t = T.find(x => x.id === id), term = q.value.trim();
+  spy = null;
+  const view = term ? "search" : t ? t.id : VIEWS[id] ? id : "home";
+  if (view === "search") renderSearch(term); else if (t) renderTopic(t, pending); else (VIEWS[view] || renderHome)();
+  stage.dataset.view = view; pending = null; openQ = -1; current = t || null;
+  renderSide(term ? "" : view); showProgress();
+  $("#t-home").classList.toggle("on", view !== "topic-map"); $("#t-bigo").classList.toggle("on", view === "topic-map");
+  $("#bigo").classList.toggle("on", view === "topic-map"); $("#iq").classList.toggle("on", view === "interview");
+  if (t) store.set("dbms-revision-last", t.id);
+}
+addEventListener("hashchange", route);
+q.addEventListener("input", route);
+$("#brand").onclick = () => { q.value = ""; location.hash ? (location.hash = "") : route(); };
+[["#bigo", "topic-map"], ["#iq", "interview"]].forEach(([b, v]) => $(b).onclick = () => { q.value = ""; location.hash = location.hash === "#" + v ? "" : v; });
+
+// ---------- hide answers ----------
+function setRecall(on) {
+  document.body.classList.toggle("recall", on);
+  $$(".hid.shown").forEach(e => e.classList.remove("shown"));
+  $("#recall").classList.toggle("on", on); $("#recall").textContent = on ? "Show answers" : "Hide answers";
+  const t = $("#t-hide"); t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); t.querySelector("span").textContent = on ? "Show" : "Hide";
+}
+$("#recall").onclick = () => setRecall(!document.body.classList.contains("recall"));
+stage.addEventListener("click", e => { if (!document.body.classList.contains("recall")) return;
+  const h = e.target.closest(".hid:not(.shown)"); if (h) h.classList.add("shown"); });
+
+// ---------- theme ----------
+root.dataset.theme = store.get("dbms-revision-theme", null) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("#theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; store.set("dbms-revision-theme", root.dataset.theme); };
+
+// ---------- quiz ----------
+const game = $("#game"), gBody = $("#g-body"), gTopic = $("#g-topic"), cards = $("#cards"), cBody = $("#c-body"), cTopic = $("#c-topic");
+const topicOpts = `<option value="-1">All topics</option>` + T.filter(t => count(t.i)).map(t => `<option value="${t.i}">${String(t.i + 1).padStart(2, "0")} · ${esc(t.t)}</option>`).join("");
+gTopic.innerHTML = cTopic.innerHTML = topicOpts;
+cTopic.insertAdjacentHTML("afterbegin", `<option value="-2">Interview questions only</option>`);
+const poolFor = sel => ITEMS.filter(it => sel === -2 ? it.kind === "qa" : sel < 0 || inTopic(it, sel));
+const ROUND = 10;
+let G = null;
+function startGame() {
+  const pool = shuffle(poolFor(+gTopic.value).filter(it => it.kind !== "qa"));
+  G = { list: pool.slice(0, Math.min(ROUND, pool.length)), i: 0, score: 0, streak: 0, locked: false };
+  ask();
+}
+function options(it) {
+  if (it.wrong) return shuffle([it.right, ...it.wrong]);
+  const same = k => k.toLowerCase() === it.right.toLowerCase();
+  const uniq = list => [...new Set(list.map(x => x.right))].filter(k => !same(k));
+  let near = uniq(ITEMS.filter(x => x.kind === it.kind && x.ti === it.ti));
+  const far = uniq(ITEMS.filter(x => x.kind === it.kind)).filter(k => !near.includes(k));
+  const wrong = [...new Set([...shuffle(near), ...shuffle(far), ...shuffle(uniq(ITEMS.filter(x => x.ti === it.ti && x.kind !== "qa")))])].slice(0, 3);
+  return shuffle([it.right, ...wrong]);
+}
+function ask() {
+  const it = G.list[G.i]; G.locked = false;
+  $("#g-score").textContent = `${G.score}/${G.list.length}`; $("#g-streak").textContent = "🔥 " + G.streak;
+  $("#g-bar").style.setProperty("--w", G.i / G.list.length * 100 + "%");
+  gBody.innerHTML = `<p class="g-kicker">${esc(it.k)} · ${esc(T[it.ti].t)}</p><p class="g-cue${it.cue.length > 70 ? " long" : ""}">${esc(it.cue)}</p><div class="g-opts"></div><div class="g-foot"><p></p></div>`;
+  options(it).forEach((o, i) => { const b = el("button", "", `<kbd>${i + 1}</kbd><span class="q-${it.kind}">${esc(o)}</span>`); b.style.setProperty("--i", i);
+    b.onclick = () => answer(b, o, it); $(".g-opts", gBody).append(b); });
+}
+function answer(btn, o, it) {
+  if (G.locked) return; G.locked = true;
+  const ok = o === it.right; $$(".g-opts button", gBody).forEach(b => { b.disabled = true; if (b.querySelector("span").textContent === it.right) b.classList.add("right"); });
+  if (ok) { G.score++; G.streak++; const r = btn.getBoundingClientRect(); burst(r.left + 40, r.top + r.height / 2, 10);
+            if (G.streak > store.get("dbms-revision-best", 0)) { store.set("dbms-revision-best", G.streak); showProgress(); } }
+  else { btn.classList.add("wrong"); G.streak = 0; }
+  $("#g-score").textContent = `${G.score}/${G.list.length}`; $("#g-streak").textContent = "🔥 " + G.streak;
+  const foot = $(".g-foot", gBody); foot.querySelector("p").innerHTML = ok ? "<b>Correct.</b>" : `The answer is <b>${esc(it.right)}</b>.`;
+  const next = el("button", "btn primary", G.i + 1 < G.list.length ? "Next →" : "See result"); next.onclick = step; foot.append(next); next.focus();
+}
+function step() { ++G.i < G.list.length ? ask() : finish(); }
+function finish() {
+  $("#g-bar").style.setProperty("--w", "100%");
+  const pct = G.score / G.list.length, msg = pct === 1 ? "Perfect round." : pct >= .8 ? "Strong recall." : pct >= .5 ? "Getting there. Revise and retry." : "Read the topic once more, then retry.";
+  gBody.innerHTML = `<div class="g-end"><p class="g-kicker">Round complete</p><div class="big">${G.score}/${G.list.length}</div><p>${msg}</p><button class="btn primary">Play again</button></div>`;
+  $("button", gBody).onclick = startGame;
+  if (pct >= .8) { const r = game.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 120, 40); }
+}
+function openGame() { gTopic.value = current && count(current.i) ? current.i : -1; startGame(); game.showModal(); }
+gTopic.onchange = startGame;
+$("#play").onclick = openGame; $("#g-close").onclick = () => game.close();
+
+// ---------- flashcards ----------
+let C = null;
+function startCards() {
+  const list = shuffle(poolFor(+cTopic.value).filter(it => it.kind !== "mcq"));
+  C = { queue: list, total: list.length, known: 0, busy: false }; showCard();
+}
+function showCard() {
+  $("#c-count").textContent = `${C.known}/${C.total}`; $("#c-bar").style.setProperty("--w", C.total ? C.known / C.total * 100 + "%" : "0%");
+  const it = C.queue[0];
+  if (!it) { cBody.innerHTML = `<div class="g-end"><p class="g-kicker">Deck complete</p><div class="big">${C.known}/${C.total}</div><p>Every card sorted into “got it”.</p><button class="btn primary">Go again</button></div>`;
+             $("button", cBody).onclick = startCards; const r = cards.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 120, 30); return; }
+  const kick = it.kind === "qa" ? it.k : it.kind === "pat" ? "When do you use it?" : "Define";
+  cBody.innerHTML = `<button class="fc" aria-label="Flip card"><div class="fc-in">
+      <div class="fc-face"><small>${esc(kick)} · ${esc(T[it.ti].t)}</small><b class="${it.front.length > 70 ? "long" : ""}">${esc(it.front)}</b><small>tap to flip</small></div>
+      <div class="fc-face rear"><small>Answer</small><b class="q-${it.kind}${it.back.length > 40 ? " long" : ""}">${esc(it.back)}</b><small>${esc(it.front)}</small></div></div></button>
+    <div class="fc-acts"><button class="btn again">← Again</button><button class="btn got">Got it →</button></div>
+    <p class="fc-tip">Tap the card to flip. Swipe right if you knew it, left to see it again.</p>`;
+  const fc = $(".fc", cBody); let sx = null, dx = 0;
+  $(".again", cBody).onclick = () => rate(false); $(".got", cBody).onclick = () => rate(true);
+  fc.onpointerdown = e => { sx = e.clientX; dx = 0; fc.setPointerCapture && fc.setPointerCapture(e.pointerId); };
+  fc.onpointermove = e => { if (sx == null) return; dx = e.clientX - sx; fc.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`; fc.style.opacity = 1 - Math.min(Math.abs(dx) / 320, .6); };
+  fc.onpointerup = fc.onpointercancel = () => { if (sx == null) return; const d = dx; sx = null; fc.style.transform = ""; fc.style.opacity = "";
+    Math.abs(d) > 70 ? rate(d > 0) : Math.abs(d) <= 8 && flip(); };
+}
+function flip() { const fc = $(".fc", cBody); if (!fc) return; fc.classList.toggle("flip"); fc.classList.remove("turn"); void fc.offsetWidth; fc.classList.add("turn"); }
+function rate(knew) {
+  if (C.busy || !C.queue.length) return; C.busy = true;
+  const it = C.queue.shift(); knew ? C.known++ : C.queue.push(it);
+  const fc = $(".fc", cBody); fc.style.transition = "transform .22s, opacity .22s"; fc.style.transform = `translateX(${knew ? 260 : -260}px) rotate(${knew ? 12 : -12}deg)`; fc.style.opacity = 0;
+  setTimeout(() => { C.busy = false; showCard(); }, calm ? 0 : 230);
+}
+function openCards() { cTopic.value = current && count(current.i) ? current.i : -1; startCards(); cards.showModal(); }
+cTopic.onchange = startCards;
+$("#flash").onclick = openCards; $("#c-close").onclick = () => cards.close();
+
+// ---------- bottom tabs (phones) ----------
+$("#t-home").onclick = () => $("#brand").click();
+$("#t-bigo").onclick = () => { q.value = ""; location.hash === "#topic-map" ? route() : (location.hash = "topic-map"); };
+$("#t-cards").onclick = openCards; $("#t-quiz").onclick = openGame; $("#t-hide").onclick = () => $("#recall").click();
+
+// ---------- keys ----------
+addEventListener("keydown", e => {
+  const typing = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+  if (game.open) { if (!typing && /^[1-4]$/.test(e.key)) { const b = $$(".g-opts button", gBody)[e.key - 1]; if (b && !b.disabled) b.click(); } return; }
+  if (cards.open) { if (typing) return;
+    if (e.key === "ArrowRight") rate(true); else if (e.key === "ArrowLeft") rate(false); else if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } return; }
+  if (e.key === "/" && !typing) { e.preventDefault(); q.focus(); }
+  else if (e.key === "Escape" && e.target === q) { q.value = ""; route(); q.blur(); }
+  else if (!typing && current && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { const n = T[current.i + (e.key === "ArrowRight" ? 1 : -1)]; if (n) location.hash = n.id; }
+});
+route();
+</script>
+</body>
+</html>
